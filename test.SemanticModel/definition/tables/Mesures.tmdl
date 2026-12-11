@@ -41,17 +41,29 @@ table Mesures
 		formatString: #,##0
 	measure 'Taux Clôture' = DIVIDE([Devis Transférés], [Nombre Devis])
 		formatString: 0.0%;-0.0%;0.0%
+	measure 'Nombre Devis EN COURS' = CALCULATE([Nombre Devis], FactDevis[Statut] = "EN COURS")
+		formatString: #,##0
+	measure 'Valeur Devis EN COURS' = CALCULATE([Valeur Devis], FactDevis[Statut] = "EN COURS")
+		formatString: #,##0
 	measure 'Visites Réalisées' = SUM(FactPSSR[Visites réalisées])
 		formatString: #,##0
 	measure 'Objectif Visites' = SUM(FactPSSR[Objectif de visites])
 		formatString: #,##0
 	measure 'Taux Couverture' = DIVIDE([Visites Réalisées], [Objectif Visites])
 		formatString: 0.0%;-0.0%;0.0%
+	measure 'Visites Réalisées - Affichage' = IF(ISBLANK([Objectif Visites]), "Non applicable", FORMAT([Visites Réalisées], "#,##0"))
+	measure 'Objectif Visites - Affichage' = IF(ISBLANK([Objectif Visites]), "Non applicable", FORMAT([Objectif Visites], "#,##0"))
+	measure 'Taux Couverture - Affichage' = IF(ISBLANK([Objectif Visites]), "Non applicable", IF([Objectif Visites] = 0, "Non calculable", FORMAT([Taux Couverture], "0.0%")))
+		formatString: 0.0%;-0.0%;0.0%
 	measure 'Inspections TA1' = SUM(FactPSSR[Inspections TA1 terminées])
 		formatString: #,##0
 	measure 'Objectif TA1' = SUM(FactPSSR[Objectif TA1])
 		formatString: #,##0
 	measure 'Taux TA1' = DIVIDE([Inspections TA1], [Objectif TA1])
+		formatString: 0.0%;-0.0%;0.0%
+	measure 'Inspections TA1 - Affichage' = IF(ISBLANK([Objectif TA1]), "Non applicable", FORMAT([Inspections TA1], "#,##0"))
+	measure 'Objectif TA1 - Affichage' = IF(ISBLANK([Objectif TA1]), "Non applicable", FORMAT([Objectif TA1], "#,##0"))
+	measure 'Taux TA1 - Affichage' = IF(ISBLANK([Objectif TA1]), "Non applicable", IF([Objectif TA1] = 0, "Non calculable", FORMAT([Taux TA1], "0.0%")))
 		formatString: 0.0%;-0.0%;0.0%
 	measure 'Livré Non Facturé' = SUM(FactCarnet[Livré non facturé (FCFA)])
 		formatString: #,##0
