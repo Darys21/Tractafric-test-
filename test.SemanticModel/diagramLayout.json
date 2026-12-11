@@ -7,7 +7,164 @@
         "x": 0,
         "y": 0
       },
-      "nodes": [],
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 36
+          },
+          "nodeIndex": "Carnet_CC",
+          "nodeLineageTag": "c9ca0ef6-5dcb-4e5a-9914-7f1dafcc6662",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 284,
+            "y": 48
+          },
+          "nodeIndex": "Detail_visites_PSSR",
+          "nodeLineageTag": "e79470d6-05f3-4b2e-9bc4-25a7babef764",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 0
+          },
+          "nodeIndex": "Devis_3_mois",
+          "nodeLineageTag": "857f2802-a936-4738-9b91-0d6a5dac01f3",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852,
+            "y": 0
+          },
+          "nodeIndex": "KPI_PSSR",
+          "nodeLineageTag": "707823f1-5f2f-4307-b209-245a926a9fd3",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136,
+            "y": 24
+          },
+          "nodeIndex": "Objectifs",
+          "nodeLineageTag": "64d09de4-09ef-4d8d-8366-ee6be1bda59d",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420,
+            "y": 36
+          },
+          "nodeIndex": "Source_Carnet_CC",
+          "nodeLineageTag": "6c18bef0-cac3-467f-a4ce-88513dcd0153",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704,
+            "y": 48
+          },
+          "nodeIndex": "Source_Detail_visites_PSSR",
+          "nodeLineageTag": "098c53ac-f608-41bc-a1c9-33e16b06fea0",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988,
+            "y": 0
+          },
+          "nodeIndex": "Source_Devis_3_mois",
+          "nodeLineageTag": "5e0d997d-be6b-42a4-a978-9522d93c32da",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2272,
+            "y": 0
+          },
+          "nodeIndex": "Source_KPI_PSSR",
+          "nodeLineageTag": "a12d2131-61e0-42e7-ae8c-fd7597f02624",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2556,
+            "y": 24
+          },
+          "nodeIndex": "Source_Objectifs",
+          "nodeLineageTag": "eb31944c-2f2e-495a-ac66-bd4057440c3e",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2840,
+            "y": 12
+          },
+          "nodeIndex": "Source_Ventes",
+          "nodeLineageTag": "086ccf54-521e-47d2-b1f9-0a11cc4a41c0",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3124,
+            "y": 12
+          },
+          "nodeIndex": "Ventes",
+          "nodeLineageTag": "c9999315-adb3-4d48-a31f-6cc9a8cdd8f6",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
       "name": "Toutes les tables",
       "zoomValue": 100,
       "pinKeyFieldsToTop": false,

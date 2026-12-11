@@ -1,0 +1,74 @@
+table Objectifs
+	lineageTag: 64d09de4-09ef-4d8d-8366-ee6be1bda59d
+
+	column Année
+		dataType: int64
+		formatString: 0
+		lineageTag: 06950baa-1dea-4c07-8557-6dcd200b7d2d
+		summarizeBy: sum
+		sourceColumn: Année
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mois
+		dataType: int64
+		formatString: 0
+		lineageTag: 42f0c5bf-0c98-4879-a498-25d8d4ac4694
+		summarizeBy: sum
+		sourceColumn: Mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column Agence
+		dataType: string
+		lineageTag: 916bed8a-b095-424f-9efe-1dda2901c27b
+		summarizeBy: none
+		sourceColumn: Agence
+
+		annotation SummarizationSetBy = Automatic
+
+	column Service
+		dataType: string
+		lineageTag: 7cd581e5-0764-4c98-b81c-67d1ca9e7c31
+		summarizeBy: none
+		sourceColumn: Service
+
+		annotation SummarizationSetBy = Automatic
+
+	column Client
+		dataType: string
+		lineageTag: 8f9ff919-25c8-4d34-a18a-e13a4e5326d9
+		summarizeBy: none
+		sourceColumn: Client
+
+		annotation SummarizationSetBy = Automatic
+
+	column Commercial
+		dataType: string
+		lineageTag: 783fbf88-730c-4ecf-94eb-547fc1c24fd6
+		summarizeBy: none
+		sourceColumn: Commercial
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Objectif de CA HT (FCFA)'
+		dataType: double
+		lineageTag: 65b0e03f-9087-42c1-98b8-f29ce105838d
+		summarizeBy: sum
+		sourceColumn: Objectif de CA HT (FCFA)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Objectifs = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents("C:\Users\USER\OneDrive\Documents\Entretien tractafric\subject\Donnees_candidat_PowerBI_2026-12-07.xlsx"), null, true),
+				  #"Navigation 1" = Source{[Item = "Objectifs", Kind = "Sheet"]}[Data],
+				  #"En-têtes promus" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
+				  #"Type de colonne changé" = Table.TransformColumnTypes(#"En-têtes promus", {{"Année", Int64.Type}, {"Mois", Int64.Type}, {"Agence", type text}, {"Service", type text}, {"Client", type text}, {"Commercial", type text}, {"Objectif de CA HT (FCFA)", type number}}, "fr")
+				in
+				  #"Type de colonne changé"
+

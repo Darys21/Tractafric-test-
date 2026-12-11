@@ -1,0 +1,73 @@
+table Source_Objectifs
+	lineageTag: eb31944c-2f2e-495a-ac66-bd4057440c3e
+
+	column Année
+		dataType: int64
+		formatString: 0
+		lineageTag: c3513cda-7c61-4189-9a09-df6c0154d47d
+		summarizeBy: sum
+		sourceColumn: Année
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mois
+		dataType: int64
+		formatString: 0
+		lineageTag: cd61c5cf-dadf-4db9-9460-a2fa46526304
+		summarizeBy: sum
+		sourceColumn: Mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column Agence
+		dataType: string
+		lineageTag: e3e6b649-eda6-4d9c-b28a-c68dae3301af
+		summarizeBy: none
+		sourceColumn: Agence
+
+		annotation SummarizationSetBy = Automatic
+
+	column Service
+		dataType: string
+		lineageTag: 6a33842f-6613-493f-8e3f-fae413ac8419
+		summarizeBy: none
+		sourceColumn: Service
+
+		annotation SummarizationSetBy = Automatic
+
+	column Client
+		dataType: string
+		lineageTag: c34b2960-4f4e-44ed-8b9f-2377aab2ea2d
+		summarizeBy: none
+		sourceColumn: Client
+
+		annotation SummarizationSetBy = Automatic
+
+	column Commercial
+		dataType: string
+		lineageTag: 3e0a1aa8-bd42-4d4c-bb7c-538813c25926
+		summarizeBy: none
+		sourceColumn: Commercial
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Objectif de CA HT (FCFA)'
+		dataType: double
+		lineageTag: 5b67c14d-cc73-4c23-aab7-a9a9a41e51f8
+		summarizeBy: sum
+		sourceColumn: Objectif de CA HT (FCFA)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Source_Objectifs = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents("C:\Users\USER\OneDrive\Documents\Entretien tractafric\subject\Donnees_candidat_PowerBI_2026-12-07.xlsx"), null, true),
+				  #"Navigation 1" = Source{[Item = "Source_Objectifs", Kind = "Table"]}[Data],
+				  #"Type de colonne changé" = Table.TransformColumnTypes(#"Navigation 1", {{"Année", Int64.Type}, {"Mois", Int64.Type}, {"Agence", type text}, {"Service", type text}, {"Client", type text}, {"Commercial", type text}, {"Objectif de CA HT (FCFA)", type number}}, "fr")
+				in
+				  #"Type de colonne changé"
+

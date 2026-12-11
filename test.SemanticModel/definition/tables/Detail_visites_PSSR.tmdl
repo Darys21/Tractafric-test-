@@ -1,0 +1,53 @@
+table Detail_visites_PSSR
+	lineageTag: e79470d6-05f3-4b2e-9bc4-25a7babef764
+
+	column Column1
+		dataType: string
+		lineageTag: d142bff2-b1ed-4f3d-9081-2d5577a6fb33
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column2
+		dataType: string
+		lineageTag: 52c1d42a-3f68-4689-b46c-dc03ad26b4cc
+		summarizeBy: none
+		sourceColumn: Column2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column3
+		dataType: string
+		lineageTag: 7e8ae69a-d95a-44ed-a113-d2bd2cd56306
+		summarizeBy: none
+		sourceColumn: Column3
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column4
+		dataType: string
+		lineageTag: 46208797-c7b4-4296-84ea-59431408e2cd
+		summarizeBy: none
+		sourceColumn: Column4
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column5
+		dataType: string
+		lineageTag: 19400619-4d6f-4ea6-8e8a-24c3dc1c3577
+		summarizeBy: none
+		sourceColumn: Column5
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Detail_visites_PSSR = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents("C:\Users\USER\OneDrive\Documents\Entretien tractafric\subject\Donnees_candidat_PowerBI_2026-12-07.xlsx"), null, true),
+				  #"Navigation 1" = Source{[Item = "Detail_visites_PSSR", Kind = "Sheet"]}[Data],
+				  #"Type de colonne changé" = Table.TransformColumnTypes(#"Navigation 1", {{"Column3", type text}, {"Column4", type text}}, "fr")
+				in
+				  #"Type de colonne changé"
+

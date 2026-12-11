@@ -11,5 +11,20 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_ProTooling = ["DevMode"]
 
+annotation PBI_QueryOrder = ["KPI_PSSR","Detail_visites_PSSR","Ventes","Objectifs","Carnet_CC","Devis_3_mois","Source_KPI_PSSR","Source_Detail_visites_PSSR","Source_Ventes","Source_Objectifs","Source_Carnet_CC","Source_Devis_3_mois"]
+
+ref table KPI_PSSR
+ref table Detail_visites_PSSR
+ref table Ventes
+ref table Objectifs
+ref table Carnet_CC
+ref table Devis_3_mois
+ref table Source_KPI_PSSR
+ref table Source_Detail_visites_PSSR
+ref table Source_Ventes
+ref table Source_Objectifs
+ref table Source_Carnet_CC
+ref table Source_Devis_3_mois
+
 ref cultureInfo fr-FR
 
