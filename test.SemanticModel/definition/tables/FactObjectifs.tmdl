@@ -1,0 +1,36 @@
+table FactObjectifs
+	column 'Année'
+		dataType: int64
+		sourceColumn: 'Année'
+	column 'Mois'
+		dataType: int64
+		sourceColumn: 'Mois'
+	column 'DateMois'
+		dataType: dateTime
+		sourceColumn: 'DateMois'
+	column 'Agence'
+		dataType: string
+		sourceColumn: 'Agence'
+	column 'Service'
+		dataType: string
+		sourceColumn: 'Service'
+	column 'Client'
+		dataType: string
+		sourceColumn: 'Client'
+	column 'Commercial'
+		dataType: string
+		sourceColumn: 'Commercial'
+	column 'Objectif de CA HT (FCFA)'
+		dataType: double
+		sourceColumn: 'Objectif de CA HT (FCFA)'
+	partition FactObjectifs = m
+		mode: import
+		source =
+			let
+			    Source = Excel.Workbook(File.Contents(pCheminSource), null, true),
+			    Donnees = Source{[Item="Objectifs", Kind="Sheet"]}[Data],
+			    Entetes = Table.PromoteHeaders(Donnees, [PromoteAllScalars=true]),
+			    Types = Table.TransformColumnTypes(Entetes, {{"Année", Int64.Type}, {"Mois", Int64.Type}, {"Agence", type text}, {"Service", type text}, {"Client", type text}, {"Commercial", type text}, {"Objectif de CA HT (FCFA)", type number}}, "fr-FR"),
+			    AvecDate = Table.AddColumn(Types, "DateMois", each #date([Année], [Mois], 1), type date)
+			in
+			    AvecDate

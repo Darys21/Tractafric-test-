@@ -1,0 +1,71 @@
+table Mesures
+	column Ancre
+		dataType: int64
+		isHidden
+		sourceColumn: Ancre
+	partition Mesures = m
+		mode: import
+		source =
+			#table(type table [Ancre = Int64.Type], {})
+	measure 'CA HT' = SUM(FactVentes[CA HT (FCFA)])
+		formatString: #,##0
+	measure 'Marge' = SUM(FactVentes[Marge (FCFA)])
+		formatString: #,##0
+	measure 'CA 2026' = CALCULATE([CA HT], DimMois[Année] = 2026)
+		formatString: #,##0
+	measure 'Marge 2026' = CALCULATE([Marge], DimMois[Année] = 2026)
+		formatString: #,##0
+	measure 'Budget CA' = SUM(FactObjectifs[Objectif de CA HT (FCFA)])
+		formatString: #,##0
+	measure 'Ecart Budget' = [CA HT] - [Budget CA]
+		formatString: #,##0
+	measure 'Taux Réalisation' = DIVIDE([CA HT], [Budget CA])
+		formatString: 0.0%;-0.0%;0.0%
+	measure 'CA Jan-Nov 2026' = CALCULATE([CA HT], DimMois[Année] = 2026, DimMois[Mois] <= 11)
+		formatString: #,##0
+	measure 'Budget Jan-Nov 2026' = CALCULATE([Budget CA], DimMois[Année] = 2026, DimMois[Mois] <= 11)
+		formatString: #,##0
+	measure 'Ecart Jan-Nov 2026' = [CA Jan-Nov 2026] - [Budget Jan-Nov 2026]
+		formatString: #,##0
+	measure 'Taux Réalisation Jan-Nov' = DIVIDE([CA Jan-Nov 2026], [Budget Jan-Nov 2026])
+		formatString: 0.0%;-0.0%;0.0%
+	measure 'CA 2025 Jan-Nov' = CALCULATE([CA HT], DimMois[Année] = 2025, DimMois[Mois] <= 11)
+		formatString: #,##0
+	measure 'Evolution CA vs 2025' = DIVIDE([CA Jan-Nov 2026] - [CA 2025 Jan-Nov], [CA 2025 Jan-Nov])
+		formatString: 0.0%;-0.0%;0.0%
+	measure 'Nombre Devis' = SUM(FactDevis[Nombre de devis])
+		formatString: #,##0
+	measure 'Valeur Devis' = SUM(FactDevis[Valeur des devis HT (FCFA)])
+		formatString: #,##0
+	measure 'Devis Transférés' = CALCULATE([Nombre Devis], FactDevis[Statut] = "TRANSFERE")
+		formatString: #,##0
+	measure 'Taux Clôture' = DIVIDE([Devis Transférés], [Nombre Devis])
+		formatString: 0.0%;-0.0%;0.0%
+	measure 'Nombre Devis EN COURS' = CALCULATE([Nombre Devis], FactDevis[Statut] = "EN COURS")
+		formatString: #,##0
+	measure 'Valeur Devis EN COURS' = CALCULATE([Valeur Devis], FactDevis[Statut] = "EN COURS")
+		formatString: #,##0
+	measure 'Visites Réalisées' = SUM(FactPSSR[Visites réalisées])
+		formatString: #,##0
+	measure 'Objectif Visites' = SUM(FactPSSR[Objectif de visites])
+		formatString: #,##0
+	measure 'Taux Couverture' = DIVIDE([Visites Réalisées], [Objectif Visites])
+		formatString: 0.0%;-0.0%;0.0%
+	measure 'Visites Réalisées - Affichage' = IF(ISBLANK([Objectif Visites]), "Non applicable", FORMAT([Visites Réalisées], "#,##0"))
+	measure 'Objectif Visites - Affichage' = IF(ISBLANK([Objectif Visites]), "Non applicable", FORMAT([Objectif Visites], "#,##0"))
+	measure 'Taux Couverture - Affichage' = IF(ISBLANK([Objectif Visites]), "Non applicable", IF([Objectif Visites] = 0, "Non calculable", FORMAT([Taux Couverture], "0.0%")))
+	measure 'Inspections TA1' = SUM(FactPSSR[Inspections TA1 terminées])
+		formatString: #,##0
+	measure 'Objectif TA1' = SUM(FactPSSR[Objectif TA1])
+		formatString: #,##0
+	measure 'Taux TA1' = DIVIDE([Inspections TA1], [Objectif TA1])
+		formatString: 0.0%;-0.0%;0.0%
+	measure 'Inspections TA1 - Affichage' = IF(ISBLANK([Objectif TA1]), "Non applicable", FORMAT([Inspections TA1], "#,##0"))
+	measure 'Objectif TA1 - Affichage' = IF(ISBLANK([Objectif TA1]), "Non applicable", FORMAT([Objectif TA1], "#,##0"))
+	measure 'Taux TA1 - Affichage' = IF(ISBLANK([Objectif TA1]), "Non applicable", IF([Objectif TA1] = 0, "Non calculable", FORMAT([Taux TA1], "0.0%")))
+	measure 'Livré Non Facturé' = SUM(FactCarnet[Livré non facturé (FCFA)])
+		formatString: #,##0
+	measure 'Disponible à Livrer' = SUM(FactCarnet[Dispo à livrer])
+		formatString: #,##0
+	measure 'En Commande Fournisseur' = SUM(FactCarnet[En commande Fournisseur])
+		formatString: #,##0
