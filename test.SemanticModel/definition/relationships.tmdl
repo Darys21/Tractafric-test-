@@ -79,3 +79,34 @@ relationship AutoDetected_136fdb3a-2843-4b89-93fc-0ffc5d199b44
 	fromColumn: FactVentes.Client
 	toColumn: DimClient.Client
 
+relationship 038d7c1b-83c8-4d3e-8964-d29f43593dd0
+	fromColumn: FactVentes.DateMois
+	toColumn: DimMois.DateMois
+
+relationship 9624854e-d850-406f-adc4-f701b155f5b7
+	fromColumn: FactObjectifs.DateMois
+	toColumn: DimMois.DateMois
+
+relationship 21eaa859-e2a6-420d-97ad-5f96a711c275
+	fromColumn: FactDevis.DateMois
+	toColumn: DimMois.DateMois
+
+relationship de34618d-3fd7-4cab-9580-2c210b495749
+	fromColumn: FactPSSR.DateMois
+	toColumn: DimMois.DateMois
+
+relationship f6d19a67-a8fc-42e9-951b-b7f302d5389b
+	fromColumn: FactVisites.DateMois
+	toColumn: DimMois.DateMois
+
+relationship ae938e6f-c955-4645-b295-9e7609ea77ba
+	fromColumn: FactVentes.Commercial
+	toColumn: DimCommercial.Commercial
+
+relationship 3c3f0c1a-d692-4fe7-a4c7-ee66824c631e
+	fromColumn: FactObjectifs.Commercial
+	toColumn: DimCommercial.Commercial
+
+relationship 60843089-c277-4c4d-96ec-bf6f2e125873
+	fromColumn: FactDevis.Commercial
+	toColumn: DimCommercial.Commercial
