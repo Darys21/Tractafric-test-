@@ -7,7 +7,7 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-expression pCheminSource = "C:\\Tractafric\\Donnees_candidat_PowerBI_2026-12-07.xlsx"
+expression pCheminSource = "C:/CHEMIN_A_MODIFIER/Donnees_candidat_PowerBI_2026-12-07.xlsx"
 	meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 
 relationship 11111111-1111-4111-8111-111111111111
