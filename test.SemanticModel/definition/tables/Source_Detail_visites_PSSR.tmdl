@@ -1,0 +1,56 @@
+table Source_Detail_visites_PSSR
+	lineageTag: 098c53ac-f608-41bc-a1c9-33e16b06fea0
+
+	column Année
+		dataType: int64
+		formatString: 0
+		lineageTag: 9aa8354b-6fb8-4f29-973a-46aaea4e7365
+		summarizeBy: sum
+		sourceColumn: Année
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mois
+		dataType: int64
+		formatString: 0
+		lineageTag: 1912113e-fc57-41c6-a9bd-68631094eab9
+		summarizeBy: sum
+		sourceColumn: Mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column Commercial
+		dataType: string
+		lineageTag: 1ef9580b-0e84-4d91-98a9-9b5763c39739
+		summarizeBy: none
+		sourceColumn: Commercial
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Compte client'
+		dataType: string
+		lineageTag: bae1450d-f9df-4134-89e2-19668c0ecc8f
+		summarizeBy: none
+		sourceColumn: Compte client
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre de visites'
+		dataType: int64
+		formatString: 0
+		lineageTag: 117f7fc4-2430-4491-9bdf-c792f6cb725b
+		summarizeBy: sum
+		sourceColumn: Nombre de visites
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Source_Detail_visites_PSSR = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents("C:\Users\USER\OneDrive\Documents\Entretien tractafric\subject\Donnees_candidat_PowerBI_2026-12-07.xlsx"), null, true),
+				  #"Navigation 1" = Source{[Item = "Source_Detail_visites_PSSR", Kind = "Table"]}[Data],
+				  #"Type de colonne changé" = Table.TransformColumnTypes(#"Navigation 1", {{"Année", Int64.Type}, {"Mois", Int64.Type}, {"Commercial", type text}, {"Compte client", type text}, {"Nombre de visites", Int64.Type}}, "fr")
+				in
+				  #"Type de colonne changé"
+

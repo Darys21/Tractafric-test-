@@ -1,0 +1,90 @@
+table Devis_3_mois
+	lineageTag: 857f2802-a936-4738-9b91-0d6a5dac01f3
+
+	column Année
+		dataType: int64
+		formatString: 0
+		lineageTag: b9719807-7ec7-44fe-8da6-7dc38d62bfcc
+		summarizeBy: sum
+		sourceColumn: Année
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mois
+		dataType: int64
+		formatString: 0
+		lineageTag: 51c8c48f-615f-4041-b9b5-492efb496640
+		summarizeBy: sum
+		sourceColumn: Mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column Agence
+		dataType: string
+		lineageTag: 2eadc120-3333-4d1e-a78b-f24394e6399d
+		summarizeBy: none
+		sourceColumn: Agence
+
+		annotation SummarizationSetBy = Automatic
+
+	column Service
+		dataType: string
+		lineageTag: 3ddcf94d-4df4-4ec9-81b5-a1e846e7845b
+		summarizeBy: none
+		sourceColumn: Service
+
+		annotation SummarizationSetBy = Automatic
+
+	column Client
+		dataType: string
+		lineageTag: 350a4bcb-89f5-4fe0-bedf-37c50c99e271
+		summarizeBy: none
+		sourceColumn: Client
+
+		annotation SummarizationSetBy = Automatic
+
+	column Commercial
+		dataType: string
+		lineageTag: 59ca61f3-1e6c-4578-8e9e-b48d41dfe766
+		summarizeBy: none
+		sourceColumn: Commercial
+
+		annotation SummarizationSetBy = Automatic
+
+	column Statut
+		dataType: string
+		lineageTag: bad1245b-6427-41b0-a5f7-b002ebe0c5e1
+		summarizeBy: none
+		sourceColumn: Statut
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nombre de devis'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5fb01833-1501-4cad-8b48-e157354947e2
+		summarizeBy: sum
+		sourceColumn: Nombre de devis
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valeur des devis HT (FCFA)'
+		dataType: int64
+		formatString: 0
+		lineageTag: c7861355-4281-420b-bfa1-5946c864774b
+		summarizeBy: sum
+		sourceColumn: Valeur des devis HT (FCFA)
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Devis_3_mois = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents("C:\Users\USER\OneDrive\Documents\Entretien tractafric\subject\Donnees_candidat_PowerBI_2026-12-07.xlsx"), null, true),
+				  #"Navigation 1" = Source{[Item = "Devis_3_mois", Kind = "Sheet"]}[Data],
+				  #"En-têtes promus" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
+				  #"Type de colonne changé" = Table.TransformColumnTypes(#"En-têtes promus", {{"Année", Int64.Type}, {"Mois", Int64.Type}, {"Agence", type text}, {"Service", type text}, {"Client", type text}, {"Commercial", type text}, {"Statut", type text}, {"Nombre de devis", Int64.Type}, {"Valeur des devis HT (FCFA)", Int64.Type}}, "fr")
+				in
+				  #"Type de colonne changé"
+

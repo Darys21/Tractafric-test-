@@ -1,0 +1,67 @@
+table Source_Carnet_CC
+	lineageTag: 6c18bef0-cac3-467f-a4ce-88513dcd0153
+
+	column Agence
+		dataType: string
+		lineageTag: afa3abb8-41cd-43b7-af9f-29a9d96deeec
+		summarizeBy: none
+		sourceColumn: Agence
+
+		annotation SummarizationSetBy = Automatic
+
+	column Service
+		dataType: string
+		lineageTag: c8065287-53f4-4cd4-ab77-950b22e9bebf
+		summarizeBy: none
+		sourceColumn: Service
+
+		annotation SummarizationSetBy = Automatic
+
+	column Client
+		dataType: string
+		lineageTag: c85664e9-3542-494b-8de2-ad1e3d89876f
+		summarizeBy: none
+		sourceColumn: Client
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Livré non facturé (FCFA)'
+		dataType: double
+		lineageTag: 89401706-fc1b-4986-b6a9-ac76ecca423c
+		summarizeBy: sum
+		sourceColumn: Livré non facturé (FCFA)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Dispo à livrer'
+		dataType: double
+		lineageTag: 131a73ce-85b9-46a5-b42c-f70321c4035f
+		summarizeBy: sum
+		sourceColumn: Dispo à livrer
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'En commande Fournisseur'
+		dataType: double
+		lineageTag: b079882e-19fc-4fc3-934d-e43ac8f730c9
+		summarizeBy: sum
+		sourceColumn: En commande Fournisseur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Source_Carnet_CC = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents("C:\Users\USER\OneDrive\Documents\Entretien tractafric\subject\Donnees_candidat_PowerBI_2026-12-07.xlsx"), null, true),
+				  #"Navigation 1" = Source{[Item = "Source_Carnet_CC", Kind = "Table"]}[Data],
+				  #"Type de colonne changé" = Table.TransformColumnTypes(#"Navigation 1", {{"Agence", type text}, {"Service", type text}, {"Client", type text}, {"Livré non facturé (FCFA)", type number}, {"Dispo à livrer", type number}, {"En commande Fournisseur", type number}}, "fr")
+				in
+				  #"Type de colonne changé"
+
