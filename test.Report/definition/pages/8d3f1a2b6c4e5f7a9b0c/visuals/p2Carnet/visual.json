@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p2Carnet",
   "position": {
-    "x": 1048,
-    "y": 696,
-    "z": 17000,
-    "height": 368,
-    "width": 840,
-    "tabOrder": 17000
+    "x": 1204,
+    "y": 688,
+    "z": 11000,
+    "height": 376,
+    "width": 684,
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "tableEx",
@@ -112,6 +112,13 @@
                   }
                 }
               }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }
@@ -155,7 +162,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "5D"
                 }
               }
             },
@@ -332,7 +339,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'À facturer · carnet à la date d''arrêté, filtrable par agence uniquement (ni date ni commercial dans la source)'"
+                  "Value": "'À facturer · carnet à la date d''arrêté · sans commercial ni date dans la source'"
                 }
               }
             },
@@ -374,6 +381,7 @@
           }
         },
         "type": "Advanced",
+        "howCreated": "User",
         "filter": {
           "Version": 2,
           "From": [
@@ -407,8 +415,7 @@
               }
             }
           ]
-        },
-        "howCreated": "User"
+        }
       }
     ]
   }

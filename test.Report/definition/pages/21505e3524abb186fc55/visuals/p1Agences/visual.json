@@ -6,14 +6,14 @@
     "y": 666,
     "z": 12000,
     "height": 398,
-    "width": 760,
+    "width": 900,
     "tabOrder": 12000
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Values": {
+        "Rows": {
           "projections": [
             {
               "field": {
@@ -27,8 +27,41 @@
                 }
               },
               "queryRef": "DimAgence.Agence",
-              "nativeQueryRef": "Agence"
+              "nativeQueryRef": "Agence",
+              "active": true
             },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimService"
+                    }
+                  },
+                  "Property": "Service"
+                }
+              },
+              "queryRef": "DimService.Service",
+              "nativeQueryRef": "Service"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimClient"
+                    }
+                  },
+                  "Property": "Client"
+                }
+              },
+              "queryRef": "DimClient.Client",
+              "nativeQueryRef": "Client"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
             {
               "field": {
                 "Measure": {
@@ -72,7 +105,7 @@
               },
               "queryRef": "Mesures.Ecart Jan-Nov 2026",
               "nativeQueryRef": "Ecart Jan-Nov 2026",
-              "displayName": "Écart"
+              "displayName": "Écart (FCFA)"
             },
             {
               "field": {
@@ -118,7 +151,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "11D"
                 }
               }
             },
@@ -147,13 +180,33 @@
           }
         }
       ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
       "values": [
         {
           "properties": {
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13D"
+                  "Value": "12D"
                 }
               }
             }
@@ -220,6 +273,26 @@
           }
         }
       ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "showExpandCollapseButtons": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "columnFormatting": [
         {
           "properties": {
@@ -262,63 +335,15 @@
           "selector": {
             "metadata": "Mesures.Budget Jan-Nov 2026"
           }
-        },
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000000D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "2L"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Mesures.Ecart Jan-Nov 2026"
-          }
         }
       ],
-      "total": [
+      "subTotals": [
         {
           "properties": {
-            "totals": {
+            "rowSubtotals": {
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "13D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "grid": [
-        {
-          "properties": {
-            "rowPadding": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            },
-            "gridVertical": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
                 }
               }
             }
@@ -488,7 +513,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Montants en Md FCFA · janvier–novembre 2026 · trié du plus fort déficit au plus fort dépassement'"
+                  "Value": "'Jan–nov 2026 · CA et budget en Md FCFA, écart en FCFA · total = Gabon, toutes affectations · + pour descendre agence → service → client ; clic sur une agence = classement de ses portefeuilles'"
                 }
               }
             },

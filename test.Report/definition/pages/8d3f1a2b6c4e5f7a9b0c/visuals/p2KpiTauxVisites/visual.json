@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p2KpiTauxVisites",
   "position": {
-    "x": 286,
-    "y": 184,
-    "z": 7000,
+    "x": 32,
+    "y": 116,
+    "z": 3000,
     "height": 110,
-    "width": 238,
-    "tabOrder": 7000
+    "width": 300,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Taux Couverture"
+                  "Property": "Taux Couverture - Affichage"
                 }
               },
-              "queryRef": "Mesures.Taux Couverture",
-              "nativeQueryRef": "Taux Couverture"
+              "queryRef": "Mesures.Taux Couverture - Affichage",
+              "nativeQueryRef": "Taux Couverture - Affichage"
             }
           ]
         }
@@ -40,14 +40,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "26D"
+                  "Value": "24D"
                 }
               }
             },
             "labelPrecision": {
               "expr": {
                 "Literal": {
-                  "Value": "1L"
+                  "Value": "0L"
                 }
               }
             },
@@ -55,13 +55,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Mesures"
-                        }
-                      },
-                      "Property": "Couleur Taux Visites"
+                    "Literal": {
+                      "Value": "'#111827'"
                     }
                   }
                 }
@@ -221,7 +216,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Taux de réalisation des visites'"
+                  "Value": "'Taux de couverture · équipe PSSR'"
                 }
               }
             }
@@ -241,7 +236,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'total réalisé / total objectif'"
+                  "Value": "'nov. 2026 · Σ réalisé / Σ objectif'"
                 }
               }
             },
@@ -267,5 +262,117 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "fAnnee2026",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimMois"
+              }
+            },
+            "Property": "Année"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "DimMois",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "Année"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "2026L"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "fMoisNovembre",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimMois"
+              }
+            },
+            "Property": "Mois"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "DimMois",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "Mois"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "11L"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
   }
 }

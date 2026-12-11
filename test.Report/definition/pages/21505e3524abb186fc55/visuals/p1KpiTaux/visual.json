@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p1KpiTaux",
   "position": {
-    "x": 968,
+    "x": 1367,
     "y": 184,
-    "z": 8000,
+    "z": 9000,
     "height": 120,
-    "width": 296,
-    "tabOrder": 8000
+    "width": 252,
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "card",
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "26D"
+                  "Value": "24D"
                 }
               }
             },
@@ -221,7 +221,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Taux de réalisation · jan–nov 2026'"
+                  "Value": "'Taux de réalisation · jan–nov'"
                 }
               }
             }

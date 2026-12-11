@@ -1,20 +1,34 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
-  "name": "p2KpiDevisTransferes",
+  "name": "p2DevisStatut",
   "position": {
-    "x": 1476,
-    "y": 184,
-    "z": 14000,
-    "height": 110,
-    "width": 198,
-    "tabOrder": 14000
+    "x": 32,
+    "y": 688,
+    "z": 9000,
+    "height": 376,
+    "width": 420,
+    "tabOrder": 9000
   },
   "visual": {
-    "visualType": "card",
+    "visualType": "tableEx",
     "query": {
       "queryState": {
         "Values": {
           "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactDevis"
+                    }
+                  },
+                  "Property": "Statut"
+                }
+              },
+              "queryRef": "FactDevis.Statut",
+              "nativeQueryRef": "Statut"
+            },
             {
               "field": {
                 "Measure": {
@@ -23,59 +37,137 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Valeur Devis Transférés"
+                  "Property": "Nombre Devis"
                 }
               },
-              "queryRef": "Mesures.Valeur Devis Transférés",
-              "nativeQueryRef": "Valeur Devis Transférés"
+              "queryRef": "Mesures.Nombre Devis",
+              "nativeQueryRef": "Nombre Devis",
+              "displayName": "Nombre"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Valeur Devis"
+                }
+              },
+              "queryRef": "Mesures.Valeur Devis",
+              "nativeQueryRef": "Valeur Devis",
+              "displayName": "Valeur HT (FCFA)"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Mesures"
+                  }
+                },
+                "Property": "Valeur Devis"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
-      "labels": [
+      "columnHeaders": [
         {
           "properties": {
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "26D"
+                  "Value": "11D"
                 }
               }
             },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "2L"
-                }
-              }
-            },
-            "color": {
+            "fontColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#111827'"
+                      "Value": "'#4B5563'"
                     }
                   }
                 }
               }
             },
-            "labelDisplayUnits": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "1000000000D"
+                  "Value": "true"
                 }
               }
             }
           }
         }
       ],
-      "categoryLabels": [
+      "values": [
         {
           "properties": {
-            "show": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            },
+            "gridVertical": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -223,7 +315,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Devis transférés'"
+                  "Value": "'Devis par statut'"
                 }
               }
             }
@@ -243,7 +335,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Md FCFA · nov. 2026'"
+                  "Value": "'Toute la période de Devis_3_mois'"
                 }
               }
             },
@@ -269,117 +361,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "fAnnee2026",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimMois"
-              }
-            },
-            "Property": "Année"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "d",
-              "Entity": "DimMois",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "d"
-                          }
-                        },
-                        "Property": "Année"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "2026L"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "User"
-      },
-      {
-        "name": "fMoisNovembre",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimMois"
-              }
-            },
-            "Property": "Mois"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "d",
-              "Entity": "DimMois",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "d"
-                          }
-                        },
-                        "Property": "Mois"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "11L"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "User"
-      }
-    ]
   }
 }
