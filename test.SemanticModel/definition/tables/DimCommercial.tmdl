@@ -8,6 +8,7 @@ table DimCommercial
 			let
 			    Sources = Table.Combine({Table.SelectColumns(FactVentes, {"Commercial"}), Table.SelectColumns(FactObjectifs, {"Commercial"}), Table.SelectColumns(FactDevis, {"Commercial"}), Table.SelectColumns(FactPSSR, {"Commercial"}), Table.SelectColumns(FactVisites, {"Commercial"})}),
 			    SansVides = Table.SelectRows(Sources, each [Commercial] <> null and Text.Trim([Commercial]) <> ""),
-			    Valeurs = Table.Distinct(SansVides)
+			    CommerciauxNumerotes = Table.SelectRows(SansVides, each Text.StartsWith([Commercial], "Commercial ")),
+			    Valeurs = Table.Distinct(CommerciauxNumerotes)
 			in
 			    Valeurs
