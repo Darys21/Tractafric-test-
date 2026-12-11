@@ -155,6 +155,38 @@ table Mesures
 		displayFolder: Page 1 - Titres et couleurs
 		lineageTag: 646d51fc-79b6-49c8-a23c-3adbf9046388
 
+	measure 'Valeur Devis Transférés' = CALCULATE([Valeur Devis], FactDevis[Statut] = "TRANSFERE")
+		formatString: #,##0
+		lineageTag: eca28447-5668-433f-b907-bca4394b70ea
+
+	measure 'Titre Activite' = VAR _v = [Taux Couverture] VAR _t = [Taux TA1] RETURN IF(ISBLANK(_v) && ISBLANK(_t), "Activité terrain : aucun objectif sur la période sélectionnée", "Visites : " & IF(ISBLANK(_v), "objectif non disponible", FORMAT(_v, "0.0%") & " de l'objectif") & " · Inspections TA1 : " & IF(ISBLANK(_t), "objectif non disponible", FORMAT(_t, "0.0%") & " de l'objectif"))
+		displayFolder: Page 2 - Titres et couleurs
+		lineageTag: 3610be49-58a5-495a-a0a2-0bfdc264150b
+
+	measure 'Titre Commerciaux Activite' = VAR _suivis = FILTER(VALUES(DimCommercial[Commercial]), DimCommercial[Commercial] <> "" && [Objectif Visites] > 0) VAR _n = COUNTROWS(_suivis) VAR _sous = COUNTROWS(FILTER(_suivis, [Taux Couverture] < 1)) RETURN SWITCH(TRUE(), COALESCE(_n, 0) = 0, "Activité des 14 commerciaux", COALESCE(_sous, 0) = 0, "Les " & _n & " commerciaux suivis en PSSR atteignent leur objectif de visites", _sous & " commercial(aux) sur " & _n & " suivis en PSSR sous l'objectif de visites")
+		displayFolder: Page 2 - Titres et couleurs
+		lineageTag: 67e4cbeb-5364-423c-9c4a-9db2a48fecaa
+
+	measure 'Titre Devis' = VAR _nb = CALCULATE([Nombre Devis], DimMois[Année] = 2026, DimMois[Mois] = 11) VAR _taux = CALCULATE([Taux Clôture], DimMois[Année] = 2026, DimMois[Mois] = 11) VAR _cours = COALESCE(CALCULATE([Valeur Devis EN COURS], DimMois[Année] = 2026, DimMois[Mois] = 11), 0) RETURN IF(COALESCE(_nb, 0) = 0, "Novembre 2026 : aucun devis pour cette sélection", "Novembre 2026 : " & FORMAT(_taux, "0.0%") & " des devis transférés en commande · " & FORMAT(_cours / 1000000000, "0.00") & " Md FCFA encore en cours")
+		displayFolder: Page 2 - Titres et couleurs
+		lineageTag: fd38da8b-fce5-43ff-8653-6dc336b98263
+
+	measure 'Titre Relance' = VAR _clients = COUNTROWS(FILTER(VALUES(DimClient[Client]), DimClient[Client] <> "" && [Valeur Devis EN COURS] > 0)) VAR _m = COALESCE([Valeur Devis EN COURS], 0) RETURN IF(COALESCE(_clients, 0) = 0, "Aucun devis en cours à relancer", _clients & " client(s) avec devis en cours · " & FORMAT(_m / 1000000000, "0.00") & " Md FCFA à relancer")
+		displayFolder: Page 2 - Titres et couleurs
+		lineageTag: 15499a0a-70f4-495d-b768-5535acca9ae8
+
+	measure 'Titre Carnet' = VAR _clients = COUNTROWS(FILTER(VALUES(DimClient[Client]), DimClient[Client] <> "" && [Livré Non Facturé] > 0)) VAR _m = COALESCE([Livré Non Facturé], 0) RETURN IF(COALESCE(_clients, 0) = 0, "Aucune livraison non facturée dans le carnet", _clients & " client(s) livrés non facturés · " & FORMAT(_m / 1000000000, "0.00") & " Md FCFA à facturer")
+		displayFolder: Page 2 - Titres et couleurs
+		lineageTag: 310ffcd3-a54d-4698-acea-b8a32c9ea175
+
+	measure 'Couleur Taux Visites' = VAR _t = [Taux Couverture] RETURN IF(ISBLANK(_t), "#6B7280", IF(_t < 1, "#C62828", "#2E7D32"))
+		displayFolder: Page 2 - Titres et couleurs
+		lineageTag: 7ccaf8d7-3676-4f8e-9a70-3d3ecd5cc24b
+
+	measure 'Couleur Taux TA1' = VAR _t = [Taux TA1] RETURN IF(ISBLANK(_t), "#6B7280", IF(_t < 1, "#C62828", "#2E7D32"))
+		displayFolder: Page 2 - Titres et couleurs
+		lineageTag: d9b3145b-8489-486f-b8a1-90a50c67bf46
+
 	column Ancre
 		dataType: int64
 		isHidden
