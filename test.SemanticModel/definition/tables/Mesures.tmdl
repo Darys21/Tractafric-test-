@@ -131,6 +131,30 @@ table Mesures
 		formatString: #,##0
 		lineageTag: 5d4a9cd6-95ec-4412-be32-f3bffa2b805c
 
+	measure 'Titre Constat' = VAR _taux = [Taux Réalisation Jan-Nov] VAR _ecart = [Ecart Jan-Nov 2026] RETURN IF(ISBLANK(_taux), "Janvier–novembre 2026 : budget non disponible pour cette sélection", IF(_ecart < 0, "Réalisation en retrait du budget sur janvier–novembre 2026 : ", "Budget dépassé sur janvier–novembre 2026 : ") & FORMAT(_taux, "0.0%") & " du budget réalisé, écart de " & FORMAT(_ecart / 1000000000, "+0.00;-0.00") & " Md FCFA")
+		displayFolder: Page 1 - Titres et couleurs
+		lineageTag: c03c72d3-8b35-4d90-a65b-5d9d15d6a836
+
+	measure 'Titre Tendance' = VAR _evo = [Evolution CA vs 2025] RETURN IF(ISBLANK(_evo), "CA mensuel 2026 comparé à 2025 et au budget", IF(_evo >= 0, "CA janvier–novembre en progression de ", "CA janvier–novembre en recul de ") & FORMAT(ABS(_evo), "0.0%") & " par rapport à 2025")
+		displayFolder: Page 1 - Titres et couleurs
+		lineageTag: 980d59d4-a3a2-4d40-8d34-e7a1dc2bf9d4
+
+	measure 'Titre Agences' = VAR _agences = FILTER(VALUES(DimAgence[Agence]), DimAgence[Agence] <> "" && NOT ISBLANK([Budget Jan-Nov 2026])) VAR _deficit = FILTER(_agences, [Ecart Jan-Nov 2026] < 0) VAR _nb = COUNTROWS(_deficit) VAR _pire = MINX(TOPN(1, _deficit, [Ecart Jan-Nov 2026], ASC), DimAgence[Agence]) VAR _ecartPire = MINX(_deficit, [Ecart Jan-Nov 2026]) RETURN SWITCH(TRUE(), COUNTROWS(_agences) = 0, "Performance des agences (janvier–novembre 2026)", _nb = 0, "Toutes les agences atteignent leur budget (janvier–novembre 2026)", "Plus fort déficit : " & _pire & " (" & FORMAT(_ecartPire / 1000000000, "+0.00;-0.00") & " Md FCFA) · " & _nb & " agence(s) sur " & COUNTROWS(_agences) & " sous le budget")
+		displayFolder: Page 1 - Titres et couleurs
+		lineageTag: 6e782b4e-89de-41e2-943f-3b5a4f03d113
+
+	measure 'Titre Commerciaux' = VAR _portefeuilles = FILTER(VALUES(DimCommercial[Commercial]), DimCommercial[Commercial] <> "" && NOT ISBLANK([Budget Jan-Nov 2026])) VAR _nb = COUNTROWS(FILTER(_portefeuilles, [Ecart Jan-Nov 2026] < 0)) VAR _total = COUNTROWS(_portefeuilles) RETURN SWITCH(TRUE(), _total = 0, "Écart au budget par portefeuille (janvier–novembre 2026)", _nb = 0, "Tous les portefeuilles atteignent leur budget (janvier–novembre 2026)", _nb & " portefeuille(s) sur " & _total & " sous leur budget (janvier–novembre 2026)")
+		displayFolder: Page 1 - Titres et couleurs
+		lineageTag: 2592143d-419a-427c-8934-77c46e9e2c7c
+
+	measure 'Couleur Ecart' = VAR _e = [Ecart Jan-Nov 2026] RETURN IF(ISBLANK(_e), "#6B7280", IF(_e < 0, "#C62828", "#2E7D32"))
+		displayFolder: Page 1 - Titres et couleurs
+		lineageTag: e8894c26-a62b-4cd4-88e7-75d83757eba3
+
+	measure 'Couleur Evolution' = VAR _e = [Evolution CA vs 2025] RETURN IF(ISBLANK(_e), "#6B7280", IF(_e < 0, "#C62828", "#2E7D32"))
+		displayFolder: Page 1 - Titres et couleurs
+		lineageTag: 646d51fc-79b6-49c8-a23c-3adbf9046388
+
 	column Ancre
 		dataType: int64
 		isHidden
