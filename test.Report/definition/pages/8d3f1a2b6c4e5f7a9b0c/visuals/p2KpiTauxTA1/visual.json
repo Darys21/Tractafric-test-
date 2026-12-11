@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p2KpiTauxTA1",
   "position": {
-    "x": 794,
-    "y": 184,
-    "z": 9000,
+    "x": 348,
+    "y": 116,
+    "z": 4000,
     "height": 110,
-    "width": 238,
-    "tabOrder": 9000
+    "width": 300,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Taux TA1"
+                  "Property": "Taux TA1 - Affichage"
                 }
               },
-              "queryRef": "Mesures.Taux TA1",
-              "nativeQueryRef": "Taux TA1"
+              "queryRef": "Mesures.Taux TA1 - Affichage",
+              "nativeQueryRef": "Taux TA1 - Affichage"
             }
           ]
         }
@@ -40,14 +40,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "26D"
+                  "Value": "24D"
                 }
               }
             },
             "labelPrecision": {
               "expr": {
                 "Literal": {
-                  "Value": "1L"
+                  "Value": "0L"
                 }
               }
             },
@@ -55,13 +55,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Mesures"
-                        }
-                      },
-                      "Property": "Couleur Taux TA1"
+                    "Literal": {
+                      "Value": "'#111827'"
                     }
                   }
                 }
@@ -221,7 +216,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Taux de réalisation TA1'"
+                  "Value": "'Taux TA1 · équipe PSSR'"
                 }
               }
             }
@@ -241,7 +236,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'total réalisé / total objectif'"
+                  "Value": "'nov. 2026 · Σ réalisé / Σ objectif'"
                 }
               }
             },
@@ -267,5 +262,117 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "fAnnee2026",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimMois"
+              }
+            },
+            "Property": "Année"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "DimMois",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "Année"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "2026L"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "fMoisNovembre",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimMois"
+              }
+            },
+            "Property": "Mois"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "DimMois",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "Mois"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "11L"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
   }
 }

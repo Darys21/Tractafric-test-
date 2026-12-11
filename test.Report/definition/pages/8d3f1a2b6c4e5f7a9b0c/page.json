@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "8d3f1a2b6c4e5f7a9b0c",
-  "displayName": "Performance commerciale",
+  "displayName": "Synthèse commerciaux et actions",
   "displayOption": "FitToPage",
   "height": 1080,
   "width": 1920,
@@ -48,73 +48,10 @@
       }
     ]
   },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "fPageAnnee2026",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimMois"
-              }
-            },
-            "Property": "Année"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "d",
-              "Entity": "DimMois",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "d"
-                          }
-                        },
-                        "Property": "Année"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "2026L"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "User"
-      }
-    ]
-  },
   "visualInteractions": [
     {
       "source": "p2FiltreAgence",
-      "target": "p2ActiviteTitre",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p2FiltreAgence",
-      "target": "p2KpiVisites",
+      "target": "p2Matrice",
       "type": "NoFilter"
     },
     {
@@ -124,62 +61,37 @@
     },
     {
       "source": "p2FiltreAgence",
-      "target": "p2KpiTA1",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p2FiltreAgence",
       "target": "p2KpiTauxTA1",
       "type": "NoFilter"
     },
     {
-      "source": "p2FiltreAgence",
-      "target": "p2Matrice",
+      "source": "p2Matrice",
+      "target": "p2KpiTauxVisites",
       "type": "NoFilter"
     },
     {
-      "source": "p2FiltreCommercial",
-      "target": "p2Matrice",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p2FiltreCommercial",
-      "target": "p2Carnet",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p2FiltrePeriode",
-      "target": "p2DevisTitre",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p2FiltrePeriode",
-      "target": "p2KpiDevisTotal",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p2FiltrePeriode",
-      "target": "p2KpiDevisCours",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p2FiltrePeriode",
-      "target": "p2KpiDevisTransferes",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p2FiltrePeriode",
-      "target": "p2KpiTauxCloture",
-      "type": "NoFilter"
-    },
-    {
-      "source": "p2FiltrePeriode",
-      "target": "p2Carnet",
+      "source": "p2Matrice",
+      "target": "p2KpiTauxTA1",
       "type": "NoFilter"
     },
     {
       "source": "p2Matrice",
       "target": "p2Carnet",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2Matrice",
+      "target": "p2KpiLivreNonFacture",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2Matrice",
+      "target": "p2KpiDispoLivrer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2Matrice",
+      "target": "p2KpiCommandeFournisseur",
       "type": "NoFilter"
     }
   ]

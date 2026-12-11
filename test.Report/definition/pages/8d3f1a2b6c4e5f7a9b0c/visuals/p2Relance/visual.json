@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p2Relance",
   "position": {
-    "x": 1048,
-    "y": 310,
-    "z": 16000,
-    "height": 370,
-    "width": 840,
-    "tabOrder": 16000
+    "x": 468,
+    "y": 688,
+    "z": 10000,
+    "height": 376,
+    "width": 720,
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "tableEx",
@@ -45,6 +45,20 @@
             },
             {
               "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCommercial"
+                    }
+                  },
+                  "Property": "Commercial"
+                }
+              },
+              "queryRef": "DimCommercial.Commercial",
+              "nativeQueryRef": "Commercial"
+            },
+            {
+              "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
@@ -71,7 +85,7 @@
               },
               "queryRef": "Mesures.Valeur Devis EN COURS",
               "nativeQueryRef": "Valeur Devis EN COURS",
-              "displayName": "Montant en cours (FCFA)"
+              "displayName": "Montant EN COURS (FCFA)"
             }
           ]
         }
@@ -127,6 +141,13 @@
                   }
                 }
               }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }
@@ -170,7 +191,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "5D"
                 }
               }
             },
@@ -347,7 +368,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'À relancer · devis au statut EN COURS sur les mois sélectionnés · montants non additionnés au carnet'"
+                  "Value": "'À relancer · statut EN COURS sur toute la période de Devis_3_mois · non additionné au carnet'"
                 }
               }
             },
@@ -389,6 +410,7 @@
           }
         },
         "type": "Advanced",
+        "howCreated": "User",
         "filter": {
           "Version": 2,
           "From": [
@@ -422,8 +444,7 @@
               }
             }
           ]
-        },
-        "howCreated": "User"
+        }
       }
     ]
   }

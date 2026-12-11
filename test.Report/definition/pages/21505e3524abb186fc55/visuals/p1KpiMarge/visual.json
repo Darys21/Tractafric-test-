@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
-  "name": "p2KpiTauxCloture",
+  "name": "p1KpiMarge",
   "position": {
-    "x": 1690,
+    "x": 299,
     "y": 184,
-    "z": 15000,
-    "height": 110,
-    "width": 198,
-    "tabOrder": 15000
+    "z": 5000,
+    "height": 120,
+    "width": 252,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "Mesures"
                     }
                   },
-                  "Property": "Taux Clôture"
+                  "Property": "Marge 2026"
                 }
               },
-              "queryRef": "Mesures.Taux Clôture",
-              "nativeQueryRef": "Taux Clôture"
+              "queryRef": "Mesures.Marge 2026",
+              "nativeQueryRef": "Marge 2026"
             }
           ]
         }
@@ -40,14 +40,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "26D"
+                  "Value": "24D"
                 }
               }
             },
             "labelPrecision": {
               "expr": {
                 "Literal": {
-                  "Value": "1L"
+                  "Value": "2L"
                 }
               }
             },
@@ -59,6 +59,13 @@
                       "Value": "'#111827'"
                     }
                   }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000000D"
                 }
               }
             }
@@ -216,7 +223,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Taux de clôture'"
+                  "Value": "'Marge cumulée au 07/12/2026'"
                 }
               }
             }
@@ -236,7 +243,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'nb transférés / nb émis'"
+                  "Value": "'Md FCFA · 1er janv.–7 déc. (déc. partiel)'"
                 }
               }
             },
@@ -262,117 +269,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "fAnnee2026",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimMois"
-              }
-            },
-            "Property": "Année"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "d",
-              "Entity": "DimMois",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "d"
-                          }
-                        },
-                        "Property": "Année"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "2026L"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "User"
-      },
-      {
-        "name": "fMoisNovembre",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimMois"
-              }
-            },
-            "Property": "Mois"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "d",
-              "Entity": "DimMois",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "d"
-                          }
-                        },
-                        "Property": "Mois"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "11L"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "User"
-      }
-    ]
   }
 }

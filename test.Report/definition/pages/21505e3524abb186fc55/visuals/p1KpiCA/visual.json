@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p1KpiCA",
   "position": {
-    "x": 32,
+    "x": 566,
     "y": 184,
-    "z": 5000,
+    "z": 6000,
     "height": 120,
-    "width": 296,
-    "tabOrder": 5000
+    "width": 252,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "card",
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "26D"
+                  "Value": "24D"
                 }
               }
             },

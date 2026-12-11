@@ -6,7 +6,7 @@
     "y": 66,
     "z": 1000,
     "height": 40,
-    "width": 1040,
+    "width": 1300,
     "tabOrder": 1000
   },
   "visual": {
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Activité terrain PSSR, conversion des devis et actions clients · page filtrée sur 2026 · le carnet (sans date ni commercial) reste une photographie à la date d'arrêté",
+                    "value": "Matrice et taux PSSR : novembre 2026, vue nationale · carnet : à la date d'arrêté (07/12/2026) · devis : toute la période de Devis_3_mois · le filtre Agence agit sur le carnet et les devis uniquement",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#4B5563"
