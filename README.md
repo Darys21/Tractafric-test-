@@ -47,7 +47,7 @@ La dimension commerciale ne contient que les 14 commerciaux numérotés. Les lig
 - Carnet : situation à la date d'arrêté.
 - Répartition des devis par statut : toute la période extraite.
 
-Pour conserver les 14 lignes de la matrice lorsque l'agence filtre les devis, utiliser DimCommercial comme ligne et activer « Afficher les éléments sans données » dans le visuel matrice.
+Pour conserver la matrice nationale lorsque l'agence filtre le carnet ou les devis, utiliser DimCommercial comme ligne, activer « Afficher les éléments sans données » et désactiver l'interaction du filtre d'agence sur la matrice. Le filtre d'agence continue ainsi d'agir sur le carnet et les devis sans modifier les résultats nationaux des 14 commerciaux.
 
 ## Nettoyage Power Query
 
