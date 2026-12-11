@@ -1,0 +1,26 @@
+table DimMois
+	column DateMois
+		dataType: dateTime
+		sourceColumn: DateMois
+	column Année
+		dataType: int64
+		sourceColumn: Année
+	column Mois
+		dataType: int64
+		sourceColumn: Mois
+	column MoisLibelle
+		dataType: string
+		sourceColumn: MoisLibelle
+	partition DimMois = m
+		mode: import
+		source =
+			let
+			    Debut = #date(2025, 1, 1),
+			    Fin = #date(2026, 12, 1),
+			    Liste = List.Generate(() => Debut, each _ <= Fin, each Date.AddMonths(_, 1)),
+			    T0 = Table.FromList(Liste, Splitter.SplitByNothing(), {"DateMois"}),
+			    T1 = Table.AddColumn(T0, "Année", each Date.Year([DateMois]), Int64.Type),
+			    T2 = Table.AddColumn(T1, "Mois", each Date.Month([DateMois]), Int64.Type),
+			    T3 = Table.AddColumn(T2, "MoisLibelle", each Date.ToText([DateMois], "MMM yyyy", "fr-FR"), type text)
+			in
+			    T3

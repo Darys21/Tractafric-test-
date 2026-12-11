@@ -1,0 +1,29 @@
+table FactCarnet
+	column 'Agence'
+		dataType: string
+		sourceColumn: 'Agence'
+	column 'Service'
+		dataType: string
+		sourceColumn: 'Service'
+	column 'Client'
+		dataType: string
+		sourceColumn: 'Client'
+	column 'Livré non facturé (FCFA)'
+		dataType: double
+		sourceColumn: 'Livré non facturé (FCFA)'
+	column 'Dispo à livrer'
+		dataType: double
+		sourceColumn: 'Dispo à livrer'
+	column 'En commande Fournisseur'
+		dataType: double
+		sourceColumn: 'En commande Fournisseur'
+	partition FactCarnet = m
+		mode: import
+		source =
+			let
+			    Source = Excel.Workbook(File.Contents(pCheminSource), null, true),
+			    Donnees = Source{[Item="Carnet_CC", Kind="Sheet"]}[Data],
+			    Entetes = Table.PromoteHeaders(Donnees, [PromoteAllScalars=true]),
+			    Types = Table.TransformColumnTypes(Entetes, {{"Agence", type text}, {"Service", type text}, {"Client", type text}, {"Livré non facturé (FCFA)", type number}, {"Dispo à livrer", type number}, {"En commande Fournisseur", type number}}, "fr-FR")
+			in
+			    Types

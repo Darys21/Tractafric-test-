@@ -1,0 +1,13 @@
+table DimService
+	column Service
+		dataType: string
+		sourceColumn: Service
+	partition DimService = m
+		mode: import
+		source =
+			let
+			    Sources = Table.Combine({Table.SelectColumns(FactVentes, {"Service"}), Table.SelectColumns(FactObjectifs, {"Service"}), Table.SelectColumns(FactDevis, {"Service"}), Table.SelectColumns(FactCarnet, {"Service"})}),
+			    SansVides = Table.SelectRows(Sources, each [Service] <> null and Text.Trim([Service]) <> ""),
+			    Valeurs = Table.Distinct(SansVides)
+			in
+			    Valeurs

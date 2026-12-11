@@ -1,0 +1,13 @@
+table DimClient
+	column Client
+		dataType: string
+		sourceColumn: Client
+	partition DimClient = m
+		mode: import
+		source =
+			let
+			    Sources = Table.Combine({Table.SelectColumns(FactVentes, {"Client"}), Table.SelectColumns(FactObjectifs, {"Client"}), Table.SelectColumns(FactDevis, {"Client"}), Table.SelectColumns(FactCarnet, {"Client"})}),
+			    SansVides = Table.SelectRows(Sources, each [Client] <> null and Text.Trim([Client]) <> ""),
+			    Valeurs = Table.Distinct(SansVides)
+			in
+			    Valeurs

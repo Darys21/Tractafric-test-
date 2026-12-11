@@ -1,0 +1,13 @@
+table DimAgence
+	column Agence
+		dataType: string
+		sourceColumn: Agence
+	partition DimAgence = m
+		mode: import
+		source =
+			let
+			    Sources = Table.Combine({Table.SelectColumns(FactVentes, {"Agence"}), Table.SelectColumns(FactObjectifs, {"Agence"}), Table.SelectColumns(FactDevis, {"Agence"}), Table.SelectColumns(FactCarnet, {"Agence"})}),
+			    SansVides = Table.SelectRows(Sources, each [Agence] <> null and Text.Trim([Agence]) <> ""),
+			    Valeurs = Table.Distinct(SansVides)
+			in
+			    Valeurs
