@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p1SousTitre",
   "position": {
     "x": 32,
@@ -22,7 +22,7 @@
                     "value": "KPI et graphiques sur janvier–novembre (2026 vs 2025, périodes comparables) · cumul annuel arrêté au 07/12/2026 affiché à part · montants en FCFA, Md = milliards",
                     "textStyle": {
                       "fontSize": "10pt",
-                      "color": "#4B5563"
+                      "color": "#4b5563"
                     }
                   }
                 ]

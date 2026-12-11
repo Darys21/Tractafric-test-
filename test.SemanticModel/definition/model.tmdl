@@ -11,20 +11,8 @@ annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_ProTooling = ["DevMode"]
 
-annotation PBI_QueryOrder = ["KPI_PSSR","Detail_visites_PSSR","Ventes","Objectifs","Carnet_CC","Devis_3_mois","Source_KPI_PSSR","Source_Detail_visites_PSSR","Source_Ventes","Source_Objectifs","Source_Carnet_CC","Source_Devis_3_mois","DimAgence","DimClient","DimCommercial","DimMois","DimService","FactCarnet","FactDevis","FactObjectifs","FactPSSR","FactVentes","FactVisites","Mesures","pCheminSource"]
+annotation PBI_QueryOrder = ["DimAgence","DimClient","DimCommercial","DimMois","DimService","FactCarnet","FactDevis","FactObjectifs","FactPSSR","FactVentes","FactVisites","Mesures","pCheminSource"]
 
-ref table KPI_PSSR
-ref table Detail_visites_PSSR
-ref table Ventes
-ref table Objectifs
-ref table Carnet_CC
-ref table Devis_3_mois
-ref table Source_KPI_PSSR
-ref table Source_Detail_visites_PSSR
-ref table Source_Ventes
-ref table Source_Objectifs
-ref table Source_Carnet_CC
-ref table Source_Devis_3_mois
 ref table DimAgence
 ref table DimClient
 ref table DimCommercial
@@ -43,6 +31,7 @@ ref table LocalDateTable_3e333d1d-d3b9-4d87-9e93-06d7c1d82154
 ref table LocalDateTable_d341fb0f-07c3-4d9f-9edd-b81d4e128c04
 ref table LocalDateTable_f9040012-129b-442d-b638-71373dc68184
 ref table LocalDateTable_e4d6350b-8e1e-476f-a213-eafb656de7a9
+ref table LocalDateTable_8676f389-99c1-4000-918a-cd793861f6a5
 
 ref cultureInfo fr-FR
 

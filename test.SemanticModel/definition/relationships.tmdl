@@ -110,3 +110,9 @@ relationship 3c3f0c1a-d692-4fe7-a4c7-ee66824c631e
 relationship 60843089-c277-4c4d-96ec-bf6f2e125873
 	fromColumn: FactDevis.Commercial
 	toColumn: DimCommercial.Commercial
+
+relationship bea8e840-62d5-4f8a-9168-d0c9e3f0c851
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimMois.DateMois
+	toColumn: LocalDateTable_8676f389-99c1-4000-918a-cd793861f6a5.Date
+

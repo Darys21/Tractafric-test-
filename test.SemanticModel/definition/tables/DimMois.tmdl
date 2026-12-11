@@ -8,7 +8,14 @@ table DimMois
 		summarizeBy: none
 		sourceColumn: DateMois
 
+		variation Variation
+			isDefault
+			relationship: bea8e840-62d5-4f8a-9168-d0c9e3f0c851
+			defaultHierarchy: LocalDateTable_8676f389-99c1-4000-918a-cd793861f6a5.'Hiérarchie de dates'
+
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column Année
 		dataType: int64
