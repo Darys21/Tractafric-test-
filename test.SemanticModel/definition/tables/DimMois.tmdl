@@ -1,26 +1,51 @@
 table DimMois
+	lineageTag: 55185dec-0d62-4f73-b3ab-7fad9079aa34
+
 	column DateMois
-		dataType: dateTime
+		dataType: string
+		lineageTag: bcad8f16-a19b-41be-96bc-9281ad5906cf
+		summarizeBy: none
 		sourceColumn: DateMois
+
+		annotation SummarizationSetBy = Automatic
+
 	column Année
 		dataType: int64
+		lineageTag: 37bf24c6-8e19-41bc-8c16-98d2f7c79607
+		summarizeBy: sum
 		sourceColumn: Année
+
+		annotation SummarizationSetBy = Automatic
+
 	column Mois
 		dataType: int64
+		lineageTag: 94d4a6d9-691c-42ab-8e36-19d8205d88d3
+		summarizeBy: sum
 		sourceColumn: Mois
+
+		annotation SummarizationSetBy = Automatic
+
 	column MoisLibelle
 		dataType: string
+		lineageTag: 5f7dc593-fcb0-4ae3-b09f-b99c3e44bd46
+		summarizeBy: none
 		sourceColumn: MoisLibelle
+
+		annotation SummarizationSetBy = Automatic
+
 	partition DimMois = m
 		mode: import
 		source =
-			let
-			    Debut = #date(2025, 1, 1),
-			    Fin = #date(2026, 12, 1),
-			    Liste = List.Generate(() => Debut, each _ <= Fin, each Date.AddMonths(_, 1)),
-			    T0 = Table.FromList(Liste, Splitter.SplitByNothing(), {"DateMois"}),
-			    T1 = Table.AddColumn(T0, "Année", each Date.Year([DateMois]), Int64.Type),
-			    T2 = Table.AddColumn(T1, "Mois", each Date.Month([DateMois]), Int64.Type),
-			    T3 = Table.AddColumn(T2, "MoisLibelle", each Date.ToText([DateMois], "MMM yyyy", "fr-FR"), type text)
-			in
-			    T3
+				let
+				    Debut = #date(2025, 1, 1),
+				    Fin = #date(2026, 12, 1),
+				    Liste = List.Generate(() => Debut, each _ <= Fin, each Date.AddMonths(_, 1)),
+				    T0 = Table.FromList(Liste, Splitter.SplitByNothing(), {"DateMois"}),
+				    T1 = Table.AddColumn(T0, "Année", each Date.Year([DateMois]), Int64.Type),
+				    T2 = Table.AddColumn(T1, "Mois", each Date.Month([DateMois]), Int64.Type),
+				    T3 = Table.AddColumn(T2, "MoisLibelle", each Date.ToText([DateMois], "MMM yyyy", "fr-FR"), type text)
+				in
+				    T3
+
+	annotation PBI_ResultType = Table
+

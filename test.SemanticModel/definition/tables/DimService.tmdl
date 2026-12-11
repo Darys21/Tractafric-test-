@@ -1,13 +1,23 @@
 table DimService
+	lineageTag: 602ff1ce-99f6-4f73-85f5-2d90bd93471e
+
 	column Service
 		dataType: string
+		lineageTag: 33e94ee2-1b2a-4412-ab73-883e1dba8440
+		summarizeBy: none
 		sourceColumn: Service
+
+		annotation SummarizationSetBy = Automatic
+
 	partition DimService = m
 		mode: import
 		source =
-			let
-			    Sources = Table.Combine({Table.SelectColumns(FactVentes, {"Service"}), Table.SelectColumns(FactObjectifs, {"Service"}), Table.SelectColumns(FactDevis, {"Service"}), Table.SelectColumns(FactCarnet, {"Service"})}),
-			    SansVides = Table.SelectRows(Sources, each [Service] <> null and Text.Trim([Service]) <> ""),
-			    Valeurs = Table.Distinct(SansVides)
-			in
-			    Valeurs
+				let
+				    Sources = Table.Combine({Table.SelectColumns(FactVentes, {"Service"}), Table.SelectColumns(FactObjectifs, {"Service"}), Table.SelectColumns(FactDevis, {"Service"}), Table.SelectColumns(FactCarnet, {"Service"})}),
+				    SansVides = Table.SelectRows(Sources, each [Service] <> null and Text.Trim([Service]) <> ""),
+				    Valeurs = Table.Distinct(SansVides)
+				in
+				    Valeurs
+
+	annotation PBI_ResultType = Table
+

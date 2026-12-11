@@ -1,39 +1,103 @@
 table FactVentes
-	column 'Année'
+	lineageTag: 52163691-c7b9-49cc-b723-020c4e7e66d4
+
+	column Année
 		dataType: int64
-		sourceColumn: 'Année'
-	column 'Mois'
+		formatString: 0
+		lineageTag: f4846e1e-b728-4768-80d6-2ada1ba8643d
+		summarizeBy: sum
+		sourceColumn: Année
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mois
 		dataType: int64
-		sourceColumn: 'Mois'
-	column 'DateMois'
-		dataType: dateTime
-		sourceColumn: 'DateMois'
-	column 'Agence'
+		formatString: 0
+		lineageTag: d81620c4-a2aa-4fff-a37b-28bbf494a60c
+		summarizeBy: sum
+		sourceColumn: Mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column Agence
 		dataType: string
-		sourceColumn: 'Agence'
-	column 'Service'
+		lineageTag: bd81bac7-75f1-4c6b-a184-3d2ce5c82a11
+		summarizeBy: none
+		sourceColumn: Agence
+
+		annotation SummarizationSetBy = Automatic
+
+	column Service
 		dataType: string
-		sourceColumn: 'Service'
-	column 'Client'
+		lineageTag: 61a7bb75-1449-4bfc-a31a-51478a2d12f3
+		summarizeBy: none
+		sourceColumn: Service
+
+		annotation SummarizationSetBy = Automatic
+
+	column Client
 		dataType: string
-		sourceColumn: 'Client'
-	column 'Commercial'
+		lineageTag: 92c21e1a-f2cb-4ee6-bffe-b66d1feb0c23
+		summarizeBy: none
+		sourceColumn: Client
+
+		annotation SummarizationSetBy = Automatic
+
+	column Commercial
 		dataType: string
-		sourceColumn: 'Commercial'
+		lineageTag: 1026493e-1301-46b3-b9fd-b9ce22ea6e2d
+		summarizeBy: none
+		sourceColumn: Commercial
+
+		annotation SummarizationSetBy = Automatic
+
 	column 'CA HT (FCFA)'
 		dataType: double
-		sourceColumn: 'CA HT (FCFA)'
+		lineageTag: edd1b5c2-2e54-4961-b9bb-f327f19972e0
+		summarizeBy: sum
+		sourceColumn: CA HT (FCFA)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column 'Marge (FCFA)'
 		dataType: double
-		sourceColumn: 'Marge (FCFA)'
+		lineageTag: dd55ee6e-9b41-4db2-85a4-9ed4ada89e2f
+		summarizeBy: sum
+		sourceColumn: Marge (FCFA)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DateMois
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cccad0bd-6619-4d9e-94c4-87e5728204f6
+		summarizeBy: none
+		sourceColumn: DateMois
+
+		variation Variation
+			isDefault
+			relationship: e486d6b8-0fb3-4cbb-aafe-688f78ec3e62
+			defaultHierarchy: LocalDateTable_f9040012-129b-442d-b638-71373dc68184.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
 	partition FactVentes = m
 		mode: import
 		source =
-			let
-			    Source = Excel.Workbook(File.Contents(pCheminSource), null, true),
-			    Donnees = Source{[Item="Ventes", Kind="Sheet"]}[Data],
-			    Entetes = Table.PromoteHeaders(Donnees, [PromoteAllScalars=true]),
-			    Types = Table.TransformColumnTypes(Entetes, {{"Année", Int64.Type}, {"Mois", Int64.Type}, {"Agence", type text}, {"Service", type text}, {"Client", type text}, {"Commercial", type text}, {"CA HT (FCFA)", type number}, {"Marge (FCFA)", type number}}, "fr-FR"),
-			    AvecDate = Table.AddColumn(Types, "DateMois", each #date([Année], [Mois], 1), type date)
-			in
-			    AvecDate
+				let
+				    Source = Excel.Workbook(File.Contents(pCheminSource), null, true),
+				    Donnees = Source{[Item="Ventes", Kind="Sheet"]}[Data],
+				    Entetes = Table.PromoteHeaders(Donnees, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"Année", Int64.Type}, {"Mois", Int64.Type}, {"Agence", type text}, {"Service", type text}, {"Client", type text}, {"Commercial", type text}, {"CA HT (FCFA)", type number}, {"Marge (FCFA)", type number}}, "fr-FR"),
+				    AvecDate = Table.AddColumn(Types, "DateMois", each #date([Année], [Mois], 1), type date)
+				in
+				    AvecDate
+
+	annotation PBI_ResultType = Table
+

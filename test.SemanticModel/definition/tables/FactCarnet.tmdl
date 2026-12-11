@@ -1,29 +1,70 @@
 table FactCarnet
-	column 'Agence'
+	lineageTag: 6caf9ec9-d17e-452c-a356-6127aee61ccc
+
+	column Agence
 		dataType: string
-		sourceColumn: 'Agence'
-	column 'Service'
+		lineageTag: 04741c8c-2e1d-49e2-880e-f996ccd34a4d
+		summarizeBy: none
+		sourceColumn: Agence
+
+		annotation SummarizationSetBy = Automatic
+
+	column Service
 		dataType: string
-		sourceColumn: 'Service'
-	column 'Client'
+		lineageTag: 861f5d63-935c-4ea7-9f0c-b9422d7ea8f5
+		summarizeBy: none
+		sourceColumn: Service
+
+		annotation SummarizationSetBy = Automatic
+
+	column Client
 		dataType: string
-		sourceColumn: 'Client'
+		lineageTag: 0b735a3e-d994-46b7-81ee-e092b135575e
+		summarizeBy: none
+		sourceColumn: Client
+
+		annotation SummarizationSetBy = Automatic
+
 	column 'Livré non facturé (FCFA)'
 		dataType: double
-		sourceColumn: 'Livré non facturé (FCFA)'
+		lineageTag: c7bc9015-5c1e-4597-bad1-f3290f1c3518
+		summarizeBy: sum
+		sourceColumn: Livré non facturé (FCFA)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column 'Dispo à livrer'
 		dataType: double
-		sourceColumn: 'Dispo à livrer'
+		lineageTag: cfdfc5c0-4802-4e73-b373-4931a46e5eb9
+		summarizeBy: sum
+		sourceColumn: Dispo à livrer
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column 'En commande Fournisseur'
 		dataType: double
-		sourceColumn: 'En commande Fournisseur'
+		lineageTag: 58e85385-b7d1-4cbe-863b-96266bb3813d
+		summarizeBy: sum
+		sourceColumn: En commande Fournisseur
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	partition FactCarnet = m
 		mode: import
 		source =
-			let
-			    Source = Excel.Workbook(File.Contents(pCheminSource), null, true),
-			    Donnees = Source{[Item="Carnet_CC", Kind="Sheet"]}[Data],
-			    Entetes = Table.PromoteHeaders(Donnees, [PromoteAllScalars=true]),
-			    Types = Table.TransformColumnTypes(Entetes, {{"Agence", type text}, {"Service", type text}, {"Client", type text}, {"Livré non facturé (FCFA)", type number}, {"Dispo à livrer", type number}, {"En commande Fournisseur", type number}}, "fr-FR")
-			in
-			    Types
+				let
+				    Source = Excel.Workbook(File.Contents(pCheminSource), null, true),
+				    Donnees = Source{[Item="Carnet_CC", Kind="Sheet"]}[Data],
+				    Entetes = Table.PromoteHeaders(Donnees, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"Agence", type text}, {"Service", type text}, {"Client", type text}, {"Livré non facturé (FCFA)", type number}, {"Dispo à livrer", type number}, {"En commande Fournisseur", type number}}, "fr-FR")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

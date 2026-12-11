@@ -1,66 +1,81 @@
-relationship 11111111-1111-4111-8111-111111111111
-	fromColumn: FactVentes.DateMois
-	toColumn: DimMois.DateMois
-relationship 22222222-2222-4222-8222-222222222222
-	fromColumn: FactVentes.Agence
-	toColumn: DimAgence.Agence
-relationship 33333333-3333-4333-8333-333333333333
-	fromColumn: FactVentes.Service
-	toColumn: DimService.Service
-relationship 44444444-4444-4444-8444-444444444444
-	fromColumn: FactVentes.Client
-	toColumn: DimClient.Client
-relationship 55555555-5555-4555-8555-555555555555
-	fromColumn: FactVentes.Commercial
-	toColumn: DimCommercial.Commercial
-relationship 66666666-6666-4666-8666-666666666666
-	fromColumn: FactObjectifs.DateMois
-	toColumn: DimMois.DateMois
-relationship 77777777-7777-4777-8777-777777777777
-	fromColumn: FactObjectifs.Agence
-	toColumn: DimAgence.Agence
-relationship 88888888-8888-4888-8888-888888888888
-	fromColumn: FactObjectifs.Service
-	toColumn: DimService.Service
-relationship 99999999-9999-4999-8999-999999999999
-	fromColumn: FactObjectifs.Client
-	toColumn: DimClient.Client
-relationship aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa
-	fromColumn: FactObjectifs.Commercial
-	toColumn: DimCommercial.Commercial
-relationship bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb
+relationship ee628c51-931d-4108-9d0c-ff1712186b5d
+	joinOnDateBehavior: datePartOnly
 	fromColumn: FactDevis.DateMois
-	toColumn: DimMois.DateMois
-relationship cccccccc-cccc-4ccc-8ccc-cccccccccccc
-	fromColumn: FactDevis.Agence
-	toColumn: DimAgence.Agence
-relationship dddddddd-dddd-4ddd-8ddd-dddddddddddd
-	fromColumn: FactDevis.Service
-	toColumn: DimService.Service
-relationship eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee
-	fromColumn: FactDevis.Client
-	toColumn: DimClient.Client
-relationship ffffffff-ffff-4fff-8fff-ffffffffffff
-	fromColumn: FactDevis.Commercial
-	toColumn: DimCommercial.Commercial
-relationship 10101010-1010-4010-8010-101010101010
-	fromColumn: FactCarnet.Agence
-	toColumn: DimAgence.Agence
-relationship 20202020-2020-4020-8020-202020202020
-	fromColumn: FactCarnet.Service
-	toColumn: DimService.Service
-relationship 30303030-3030-4030-8030-303030303030
-	fromColumn: FactCarnet.Client
-	toColumn: DimClient.Client
-relationship 40404040-4040-4040-8040-404040404040
+	toColumn: LocalDateTable_8144c101-0b6e-4a7f-a156-6df1d447766e.Date
+
+relationship 0db56bb8-5c33-4e91-a2dc-40831f752033
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactObjectifs.DateMois
+	toColumn: LocalDateTable_3e333d1d-d3b9-4d87-9e93-06d7c1d82154.Date
+
+relationship 683cb035-60de-41ea-92f4-dbbba0402de9
+	joinOnDateBehavior: datePartOnly
 	fromColumn: FactPSSR.DateMois
-	toColumn: DimMois.DateMois
-relationship 50505050-5050-4050-8050-505050505050
+	toColumn: LocalDateTable_d341fb0f-07c3-4d9f-9edd-b81d4e128c04.Date
+
+relationship e486d6b8-0fb3-4cbb-aafe-688f78ec3e62
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactVentes.DateMois
+	toColumn: LocalDateTable_f9040012-129b-442d-b638-71373dc68184.Date
+
+relationship 335bcfa4-3cde-4e2f-bdea-b76b1d271043
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactVisites.DateMois
+	toColumn: LocalDateTable_e4d6350b-8e1e-476f-a213-eafb656de7a9.Date
+
+relationship AutoDetected_8f8f23bb-0c5b-4cbd-a9e1-ae57d6093271
 	fromColumn: FactPSSR.Commercial
 	toColumn: DimCommercial.Commercial
-relationship 60606060-6060-4060-8060-606060606060
-	fromColumn: FactVisites.DateMois
-	toColumn: DimMois.DateMois
-relationship 70707070-7070-4070-8070-707070707070
+
+relationship AutoDetected_99e7a236-7dae-4b56-bf80-afc325ff2cc7
 	fromColumn: FactVisites.Commercial
 	toColumn: DimCommercial.Commercial
+
+relationship AutoDetected_8b2ae5f5-ef21-4cb3-938c-28e45f00824e
+	fromColumn: FactCarnet.Agence
+	toColumn: DimAgence.Agence
+
+relationship AutoDetected_8712e747-5e84-465e-9e65-2d3f4aebccf8
+	fromColumn: FactDevis.Agence
+	toColumn: DimAgence.Agence
+
+relationship AutoDetected_f3bce15f-c45f-4413-b230-e233a7efbc23
+	fromColumn: FactObjectifs.Agence
+	toColumn: DimAgence.Agence
+
+relationship AutoDetected_86491684-6a6d-42a3-b4da-b853bb1a3895
+	fromColumn: FactVentes.Agence
+	toColumn: DimAgence.Agence
+
+relationship AutoDetected_5be88acb-e027-465e-9ff2-c289826cb5b3
+	fromColumn: FactCarnet.Service
+	toColumn: DimService.Service
+
+relationship AutoDetected_32a3ba1f-228a-4269-82c3-64d8c9ccf7ae
+	fromColumn: FactDevis.Service
+	toColumn: DimService.Service
+
+relationship AutoDetected_c16e2fa5-31f6-4ed4-9617-e6cb143639ef
+	fromColumn: FactObjectifs.Service
+	toColumn: DimService.Service
+
+relationship AutoDetected_f76483c0-9b9d-41ed-b02a-ee15856c1545
+	fromColumn: FactVentes.Service
+	toColumn: DimService.Service
+
+relationship AutoDetected_28044bbb-70dd-4423-b81e-31733e6ca379
+	fromColumn: FactCarnet.Client
+	toColumn: DimClient.Client
+
+relationship AutoDetected_68c996fa-b9d2-4c73-8f36-c63897283453
+	fromColumn: FactDevis.Client
+	toColumn: DimClient.Client
+
+relationship AutoDetected_fd711134-2fe1-4418-95f9-b198a279ddd9
+	fromColumn: FactObjectifs.Client
+	toColumn: DimClient.Client
+
+relationship AutoDetected_136fdb3a-2843-4b89-93fc-0ffc5d199b44
+	fromColumn: FactVentes.Client
+	toColumn: DimClient.Client
+

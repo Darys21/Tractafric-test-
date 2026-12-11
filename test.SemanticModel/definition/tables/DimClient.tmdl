@@ -1,13 +1,23 @@
 table DimClient
+	lineageTag: 87ce6a5f-5255-4f29-bbb6-e6ad0e7e64d7
+
 	column Client
 		dataType: string
+		lineageTag: e6e4d598-7b24-42bf-9457-3be0f8720366
+		summarizeBy: none
 		sourceColumn: Client
+
+		annotation SummarizationSetBy = Automatic
+
 	partition DimClient = m
 		mode: import
 		source =
-			let
-			    Sources = Table.Combine({Table.SelectColumns(FactVentes, {"Client"}), Table.SelectColumns(FactObjectifs, {"Client"}), Table.SelectColumns(FactDevis, {"Client"}), Table.SelectColumns(FactCarnet, {"Client"})}),
-			    SansVides = Table.SelectRows(Sources, each [Client] <> null and Text.Trim([Client]) <> ""),
-			    Valeurs = Table.Distinct(SansVides)
-			in
-			    Valeurs
+				let
+				    Sources = Table.Combine({Table.SelectColumns(FactVentes, {"Client"}), Table.SelectColumns(FactObjectifs, {"Client"}), Table.SelectColumns(FactDevis, {"Client"}), Table.SelectColumns(FactCarnet, {"Client"})}),
+				    SansVides = Table.SelectRows(Sources, each [Client] <> null and Text.Trim([Client]) <> ""),
+				    Valeurs = Table.Distinct(SansVides)
+				in
+				    Valeurs
+
+	annotation PBI_ResultType = Table
+

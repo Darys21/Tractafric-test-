@@ -1,31 +1,77 @@
 table FactVisites
-	column 'Année'
+	lineageTag: 5aadd7ba-3245-4305-989a-d66e7195c9bb
+
+	column Année
 		dataType: int64
-		sourceColumn: 'Année'
-	column 'Mois'
+		formatString: 0
+		lineageTag: 59462659-1c1e-4529-8da2-8d15b89b9050
+		summarizeBy: sum
+		sourceColumn: Année
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mois
 		dataType: int64
-		sourceColumn: 'Mois'
-	column 'DateMois'
-		dataType: dateTime
-		sourceColumn: 'DateMois'
-	column 'Commercial'
+		formatString: 0
+		lineageTag: 68dba763-2c0c-4202-8866-880e669ed606
+		summarizeBy: sum
+		sourceColumn: Mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column Commercial
 		dataType: string
-		sourceColumn: 'Commercial'
+		lineageTag: d80f6e23-7052-48d5-bb3e-fa35b7e17db0
+		summarizeBy: none
+		sourceColumn: Commercial
+
+		annotation SummarizationSetBy = Automatic
+
 	column 'Compte client'
 		dataType: string
-		sourceColumn: 'Compte client'
+		lineageTag: 2a5010e8-f014-413c-9228-a654c4541b33
+		summarizeBy: none
+		sourceColumn: Compte client
+
+		annotation SummarizationSetBy = Automatic
+
 	column 'Nombre de visites'
 		dataType: int64
-		sourceColumn: 'Nombre de visites'
+		formatString: 0
+		lineageTag: 4ab37e50-a805-44ae-af42-3d8350f7f163
+		summarizeBy: sum
+		sourceColumn: Nombre de visites
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateMois
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 96ca5ea3-e6b1-440b-a2e8-312eeeb2dac1
+		summarizeBy: none
+		sourceColumn: DateMois
+
+		variation Variation
+			isDefault
+			relationship: 335bcfa4-3cde-4e2f-bdea-b76b1d271043
+			defaultHierarchy: LocalDateTable_e4d6350b-8e1e-476f-a213-eafb656de7a9.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
 	partition FactVisites = m
 		mode: import
 		source =
-			let
-			    Source = Excel.Workbook(File.Contents(pCheminSource), null, true),
-			    Donnees = Source{[Item="Detail_visites_PSSR", Kind="Sheet"]}[Data],
-			    LignesUtiles = Table.Skip(Donnees, 5),
-			    Entetes = Table.PromoteHeaders(LignesUtiles, [PromoteAllScalars=true]),
-			    Types = Table.TransformColumnTypes(Entetes, {{"Année", Int64.Type}, {"Mois", Int64.Type}, {"Commercial", type text}, {"Compte client", type text}, {"Nombre de visites", Int64.Type}}, "fr-FR"),
-			    AvecDate = Table.AddColumn(Types, "DateMois", each #date([Année], [Mois], 1), type date)
-			in
-			    AvecDate
+				let
+				    Source = Excel.Workbook(File.Contents(pCheminSource), null, true),
+				    Donnees = Source{[Item="Detail_visites_PSSR", Kind="Sheet"]}[Data],
+				    LignesUtiles = Table.Skip(Donnees, 5),
+				    Entetes = Table.PromoteHeaders(LignesUtiles, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"Année", Int64.Type}, {"Mois", Int64.Type}, {"Commercial", type text}, {"Compte client", type text}, {"Nombre de visites", Int64.Type}}, "fr-FR"),
+				    AvecDate = Table.AddColumn(Types, "DateMois", each #date([Année], [Mois], 1), type date)
+				in
+				    AvecDate
+
+	annotation PBI_ResultType = Table
+

@@ -1,42 +1,110 @@
 table FactDevis
-	column 'Année'
+	lineageTag: 5b602d15-1c25-44e6-89ec-a26f39ed598c
+
+	column Année
 		dataType: int64
-		sourceColumn: 'Année'
-	column 'Mois'
+		formatString: 0
+		lineageTag: 0ceb7a73-8da5-4806-a885-50a7a41befbf
+		summarizeBy: sum
+		sourceColumn: Année
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mois
 		dataType: int64
-		sourceColumn: 'Mois'
-	column 'DateMois'
-		dataType: dateTime
-		sourceColumn: 'DateMois'
-	column 'Agence'
+		formatString: 0
+		lineageTag: de5c51c8-1629-45dd-965b-ba5462527d63
+		summarizeBy: sum
+		sourceColumn: Mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column Agence
 		dataType: string
-		sourceColumn: 'Agence'
-	column 'Service'
+		lineageTag: 89035199-96d4-420f-8e13-8f75f23ce776
+		summarizeBy: none
+		sourceColumn: Agence
+
+		annotation SummarizationSetBy = Automatic
+
+	column Service
 		dataType: string
-		sourceColumn: 'Service'
-	column 'Client'
+		lineageTag: 5b678df3-fee1-4dc6-98f0-8885a3f5f57f
+		summarizeBy: none
+		sourceColumn: Service
+
+		annotation SummarizationSetBy = Automatic
+
+	column Client
 		dataType: string
-		sourceColumn: 'Client'
-	column 'Commercial'
+		lineageTag: 06a239dd-078d-4483-9cd6-66d80695e886
+		summarizeBy: none
+		sourceColumn: Client
+
+		annotation SummarizationSetBy = Automatic
+
+	column Commercial
 		dataType: string
-		sourceColumn: 'Commercial'
-	column 'Statut'
+		lineageTag: 06465055-dc0f-495d-bacf-bc0f4718102e
+		summarizeBy: none
+		sourceColumn: Commercial
+
+		annotation SummarizationSetBy = Automatic
+
+	column Statut
 		dataType: string
-		sourceColumn: 'Statut'
+		lineageTag: e9373fcd-b760-49e4-9d2f-cb25aedc36b4
+		summarizeBy: none
+		sourceColumn: Statut
+
+		annotation SummarizationSetBy = Automatic
+
 	column 'Nombre de devis'
 		dataType: int64
-		sourceColumn: 'Nombre de devis'
+		formatString: 0
+		lineageTag: 38226b6e-afcc-4b91-8f4f-47b9e48ca4e9
+		summarizeBy: sum
+		sourceColumn: Nombre de devis
+
+		annotation SummarizationSetBy = Automatic
+
 	column 'Valeur des devis HT (FCFA)'
 		dataType: double
-		sourceColumn: 'Valeur des devis HT (FCFA)'
+		lineageTag: b6a25b5e-977c-4b1c-8abe-63d7751012f1
+		summarizeBy: sum
+		sourceColumn: Valeur des devis HT (FCFA)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DateMois
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 85d1f9df-ea39-4953-aefd-f4fc0e18781e
+		summarizeBy: none
+		sourceColumn: DateMois
+
+		variation Variation
+			isDefault
+			relationship: ee628c51-931d-4108-9d0c-ff1712186b5d
+			defaultHierarchy: LocalDateTable_8144c101-0b6e-4a7f-a156-6df1d447766e.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
 	partition FactDevis = m
 		mode: import
 		source =
-			let
-			    Source = Excel.Workbook(File.Contents(pCheminSource), null, true),
-			    Donnees = Source{[Item="Devis_3_mois", Kind="Sheet"]}[Data],
-			    Entetes = Table.PromoteHeaders(Donnees, [PromoteAllScalars=true]),
-			    Types = Table.TransformColumnTypes(Entetes, {{"Année", Int64.Type}, {"Mois", Int64.Type}, {"Agence", type text}, {"Service", type text}, {"Client", type text}, {"Commercial", type text}, {"Statut", type text}, {"Nombre de devis", Int64.Type}, {"Valeur des devis HT (FCFA)", type number}}, "fr-FR"),
-			    AvecDate = Table.AddColumn(Types, "DateMois", each #date([Année], [Mois], 1), type date)
-			in
-			    AvecDate
+				let
+				    Source = Excel.Workbook(File.Contents(pCheminSource), null, true),
+				    Donnees = Source{[Item="Devis_3_mois", Kind="Sheet"]}[Data],
+				    Entetes = Table.PromoteHeaders(Donnees, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"Année", Int64.Type}, {"Mois", Int64.Type}, {"Agence", type text}, {"Service", type text}, {"Client", type text}, {"Commercial", type text}, {"Statut", type text}, {"Nombre de devis", Int64.Type}, {"Valeur des devis HT (FCFA)", type number}}, "fr-FR"),
+				    AvecDate = Table.AddColumn(Types, "DateMois", each #date([Année], [Mois], 1), type date)
+				in
+				    AvecDate
+
+	annotation PBI_ResultType = Table
+

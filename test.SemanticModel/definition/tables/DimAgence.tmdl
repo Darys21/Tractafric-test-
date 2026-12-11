@@ -1,13 +1,23 @@
 table DimAgence
+	lineageTag: cab3199d-2c06-4f69-8a8b-830c46cf0822
+
 	column Agence
 		dataType: string
+		lineageTag: 089b14ab-1ba4-4953-b251-6d0e3e08dad7
+		summarizeBy: none
 		sourceColumn: Agence
+
+		annotation SummarizationSetBy = Automatic
+
 	partition DimAgence = m
 		mode: import
 		source =
-			let
-			    Sources = Table.Combine({Table.SelectColumns(FactVentes, {"Agence"}), Table.SelectColumns(FactObjectifs, {"Agence"}), Table.SelectColumns(FactDevis, {"Agence"}), Table.SelectColumns(FactCarnet, {"Agence"})}),
-			    SansVides = Table.SelectRows(Sources, each [Agence] <> null and Text.Trim([Agence]) <> ""),
-			    Valeurs = Table.Distinct(SansVides)
-			in
-			    Valeurs
+				let
+				    Sources = Table.Combine({Table.SelectColumns(FactVentes, {"Agence"}), Table.SelectColumns(FactObjectifs, {"Agence"}), Table.SelectColumns(FactDevis, {"Agence"}), Table.SelectColumns(FactCarnet, {"Agence"})}),
+				    SansVides = Table.SelectRows(Sources, each [Agence] <> null and Text.Trim([Agence]) <> ""),
+				    Valeurs = Table.Distinct(SansVides)
+				in
+				    Valeurs
+
+	annotation PBI_ResultType = Table
+

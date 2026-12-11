@@ -1,1 +1,5 @@
-expression pCheminSource = "C:/CHEMIN_A_MODIFIER/Donnees_candidat_PowerBI_2026-12-07.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression pCheminSource = "C:/Users/USER/OneDrive/Documents/Entretien tractafric/subject/Donnees_candidat_PowerBI_2026-12-07.xlsx" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text]
+	lineageTag: 52f8e20f-b8c9-4f5b-b6da-a9ab0b54eb30
+
+	annotation PBI_ResultType = Text
+

@@ -1,42 +1,113 @@
 table FactPSSR
-	column 'Année'
+	lineageTag: ebc16d7c-82c6-499d-a170-3ca32b17e8e1
+
+	column Année
 		dataType: int64
-		sourceColumn: 'Année'
-	column 'Mois'
+		formatString: 0
+		lineageTag: e6da0fa8-6142-4678-a95b-77c220680405
+		summarizeBy: sum
+		sourceColumn: Année
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mois
 		dataType: int64
-		sourceColumn: 'Mois'
-	column 'DateMois'
-		dataType: dateTime
-		sourceColumn: 'DateMois'
-	column 'Commercial'
+		formatString: 0
+		lineageTag: 32c18a6f-0235-4b64-9501-d3af97f24376
+		summarizeBy: sum
+		sourceColumn: Mois
+
+		annotation SummarizationSetBy = Automatic
+
+	column Commercial
 		dataType: string
-		sourceColumn: 'Commercial'
+		lineageTag: 57bbab2a-36fe-4bd9-9807-497a33e667de
+		summarizeBy: none
+		sourceColumn: Commercial
+
+		annotation SummarizationSetBy = Automatic
+
 	column 'Visites réalisées'
 		dataType: int64
-		sourceColumn: 'Visites réalisées'
+		formatString: 0
+		lineageTag: 67a0f945-3702-4a38-afd1-3e3e4214c498
+		summarizeBy: sum
+		sourceColumn: Visites réalisées
+
+		annotation SummarizationSetBy = Automatic
+
 	column 'Objectif de visites'
 		dataType: int64
-		sourceColumn: 'Objectif de visites'
+		formatString: 0
+		lineageTag: ec25ad5b-5267-44e1-9500-bee04236e843
+		summarizeBy: sum
+		sourceColumn: Objectif de visites
+
+		annotation SummarizationSetBy = Automatic
+
 	column 'Devis émis'
 		dataType: int64
-		sourceColumn: 'Devis émis'
+		formatString: 0
+		lineageTag: 5c219d93-c919-4dd1-9f0f-1daa2440448e
+		summarizeBy: sum
+		sourceColumn: Devis émis
+
+		annotation SummarizationSetBy = Automatic
+
 	column 'Devis transférés'
 		dataType: int64
-		sourceColumn: 'Devis transférés'
+		formatString: 0
+		lineageTag: 6504e23d-43ac-4260-83dd-572d5299223f
+		summarizeBy: sum
+		sourceColumn: Devis transférés
+
+		annotation SummarizationSetBy = Automatic
+
 	column 'Inspections TA1 terminées'
 		dataType: int64
-		sourceColumn: 'Inspections TA1 terminées'
+		formatString: 0
+		lineageTag: 3a54a2e3-aa3d-4cbf-b11a-994a6c6e86e5
+		summarizeBy: sum
+		sourceColumn: Inspections TA1 terminées
+
+		annotation SummarizationSetBy = Automatic
+
 	column 'Objectif TA1'
 		dataType: int64
-		sourceColumn: 'Objectif TA1'
+		formatString: 0
+		lineageTag: f58536a9-7b50-4cfd-aa3c-81d0165ba959
+		summarizeBy: sum
+		sourceColumn: Objectif TA1
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateMois
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8ca8784d-70fa-472f-9c10-d74905cf0801
+		summarizeBy: none
+		sourceColumn: DateMois
+
+		variation Variation
+			isDefault
+			relationship: 683cb035-60de-41ea-92f4-dbbba0402de9
+			defaultHierarchy: LocalDateTable_d341fb0f-07c3-4d9f-9edd-b81d4e128c04.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
 	partition FactPSSR = m
 		mode: import
 		source =
-			let
-			    Source = Excel.Workbook(File.Contents(pCheminSource), null, true),
-			    Donnees = Source{[Item="KPI_PSSR", Kind="Sheet"]}[Data],
-			    Entetes = Table.PromoteHeaders(Donnees, [PromoteAllScalars=true]),
-			    Types = Table.TransformColumnTypes(Entetes, {{"Année", Int64.Type}, {"Mois", Int64.Type}, {"Commercial", type text}, {"Visites réalisées", Int64.Type}, {"Objectif de visites", Int64.Type}, {"Devis émis", Int64.Type}, {"Devis transférés", Int64.Type}, {"Inspections TA1 terminées", Int64.Type}, {"Objectif TA1", Int64.Type}}, "fr-FR"),
-			    AvecDate = Table.AddColumn(Types, "DateMois", each #date([Année], [Mois], 1), type date)
-			in
-			    AvecDate
+				let
+				    Source = Excel.Workbook(File.Contents(pCheminSource), null, true),
+				    Donnees = Source{[Item="KPI_PSSR", Kind="Sheet"]}[Data],
+				    Entetes = Table.PromoteHeaders(Donnees, [PromoteAllScalars=true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"Année", Int64.Type}, {"Mois", Int64.Type}, {"Commercial", type text}, {"Visites réalisées", Int64.Type}, {"Objectif de visites", Int64.Type}, {"Devis émis", Int64.Type}, {"Devis transférés", Int64.Type}, {"Inspections TA1 terminées", Int64.Type}, {"Objectif TA1", Int64.Type}}, "fr-FR"),
+				    AvecDate = Table.AddColumn(Types, "DateMois", each #date([Année], [Mois], 1), type date)
+				in
+				    AvecDate
+
+	annotation PBI_ResultType = Table
+
