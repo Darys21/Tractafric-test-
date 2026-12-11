@@ -2,18 +2,18 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p1Commerciaux",
   "position": {
-    "x": 808,
+    "x": 948,
     "y": 666,
     "z": 13000,
     "height": 398,
-    "width": 1080,
+    "width": 940,
     "tabOrder": 13000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "tableEx",
     "query": {
       "queryState": {
-        "Category": {
+        "Values": {
           "projections": [
             {
               "field": {
@@ -27,32 +27,8 @@
                 }
               },
               "queryRef": "DimCommercial.Commercial",
-              "nativeQueryRef": "Commercial",
-              "active": true
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Mesures"
-                    }
-                  },
-                  "Property": "Ecart Jan-Nov 2026"
-                }
-              },
-              "queryRef": "Mesures.Ecart Jan-Nov 2026",
-              "nativeQueryRef": "Ecart Jan-Nov 2026",
-              "displayName": "Écart au budget"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
+              "nativeQueryRef": "Commercial"
+            },
             {
               "field": {
                 "Measure": {
@@ -91,6 +67,21 @@
                       "Entity": "Mesures"
                     }
                   },
+                  "Property": "Ecart Jan-Nov 2026"
+                }
+              },
+              "queryRef": "Mesures.Ecart Jan-Nov 2026",
+              "nativeQueryRef": "Ecart Jan-Nov 2026",
+              "displayName": "Écart (FCFA)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
                   "Property": "Taux Réalisation Jan-Nov"
                 }
               },
@@ -98,7 +89,8 @@
               "nativeQueryRef": "Taux Réalisation Jan-Nov",
               "displayName": "Taux de réalisation"
             }
-          ]
+          ],
+          "showAll": true
         }
       },
       "sortDefinition": {
@@ -121,10 +113,76 @@
       }
     },
     "objects": {
-      "dataPoint": [
+      "columnHeaders": [
         {
           "properties": {
-            "fill": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4B5563'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
               "solid": {
                 "color": {
                   "expr": {
@@ -148,78 +206,45 @@
                   "matchingOption": 1
                 }
               }
-            ]
+            ],
+            "metadata": "Mesures.Ecart Jan-Nov 2026"
           }
-        }
-      ],
-      "labels": [
+        },
         {
           "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "0L"
-                }
-              }
-            },
-            "color": {
+            "fontColor": {
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#4B5563'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Mesures"
+                        }
+                      },
+                      "Property": "Couleur Ecart"
                     }
                   }
                 }
               }
             }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
                 }
               }
-            }
+            ],
+            "metadata": "Mesures.Taux Réalisation Jan-Nov"
           }
         }
       ],
-      "categoryAxis": [
+      "total": [
         {
           "properties": {
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "legend": [
-        {
-          "properties": {
-            "show": {
+            "totals": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -392,7 +417,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Écart CA − budget en M FCFA, jan–nov 2026 · 14 portefeuilles numérotés ; Marketing, Non renseigné et codes non qualifiés restent inclus dans les totaux nationaux'"
+                  "Value": "'Jan–nov 2026 · FCFA · classés du plus déficitaire au meilleur · Marketing, Non renseigné et codes non qualifiés restent dans les totaux Gabon (cartes et matrice)'"
                 }
               }
             },

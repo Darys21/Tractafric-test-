@@ -6,7 +6,7 @@
     "y": 66,
     "z": 1000,
     "height": 40,
-    "width": 1180,
+    "width": 1300,
     "tabOrder": 1000
   },
   "visual": {
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "KPI et graphiques sur janvier–novembre (2026 vs 2025, périodes comparables) · cumul annuel arrêté au 07/12/2026 affiché à part · montants en FCFA, Md = milliards",
+                    "value": "Données arrêtées au 07/12/2026 · cumul 2026 du 1er janvier au 7 décembre (décembre partiel) · comparaisons au budget et à 2025 sur janvier–novembre · montants en FCFA, Md = milliards",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#4b5563"

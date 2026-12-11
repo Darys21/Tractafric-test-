@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p1KpiCumul",
   "position": {
-    "x": 1592,
+    "x": 32,
     "y": 184,
-    "z": 10000,
+    "z": 4000,
     "height": 120,
-    "width": 296,
-    "tabOrder": 10000
+    "width": 252,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "card",
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "26D"
+                  "Value": "24D"
                 }
               }
             },
@@ -223,7 +223,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'CA 2026 cumulé au 07/12'"
+                  "Value": "'CA cumulé au 07/12/2026'"
                 }
               }
             }
@@ -243,7 +243,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Md FCFA · décembre partiel, hors comparaison'"
+                  "Value": "'Md FCFA · 1er janv.–7 déc. (déc. partiel)'"
                 }
               }
             },

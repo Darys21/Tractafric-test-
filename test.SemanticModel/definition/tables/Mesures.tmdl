@@ -135,15 +135,11 @@ table Mesures
 		displayFolder: Page 1 - Titres et couleurs
 		lineageTag: c03c72d3-8b35-4d90-a65b-5d9d15d6a836
 
-	measure 'Titre Tendance' = VAR _evo = [Evolution CA vs 2025] RETURN IF(ISBLANK(_evo), "CA mensuel 2026 comparé à 2025 et au budget", IF(_evo >= 0, "CA janvier–novembre en progression de ", "CA janvier–novembre en recul de ") & FORMAT(ABS(_evo), "0.0%") & " par rapport à 2025")
-		displayFolder: Page 1 - Titres et couleurs
-		lineageTag: 980d59d4-a3a2-4d40-8d34-e7a1dc2bf9d4
-
 	measure 'Titre Agences' = VAR _agences = FILTER(VALUES(DimAgence[Agence]), DimAgence[Agence] <> "" && NOT ISBLANK([Budget Jan-Nov 2026])) VAR _deficit = FILTER(_agences, [Ecart Jan-Nov 2026] < 0) VAR _nb = COUNTROWS(_deficit) VAR _pire = MINX(TOPN(1, _deficit, [Ecart Jan-Nov 2026], ASC), DimAgence[Agence]) VAR _ecartPire = MINX(_deficit, [Ecart Jan-Nov 2026]) RETURN SWITCH(TRUE(), COUNTROWS(_agences) = 0, "Performance des agences (janvier–novembre 2026)", _nb = 0, "Toutes les agences atteignent leur budget (janvier–novembre 2026)", "Plus fort déficit : " & _pire & " (" & FORMAT(_ecartPire / 1000000000, "+0.00;-0.00") & " Md FCFA) · " & _nb & " agence(s) sur " & COUNTROWS(_agences) & " sous le budget")
 		displayFolder: Page 1 - Titres et couleurs
 		lineageTag: 6e782b4e-89de-41e2-943f-3b5a4f03d113
 
-	measure 'Titre Commerciaux' = VAR _portefeuilles = FILTER(VALUES(DimCommercial[Commercial]), DimCommercial[Commercial] <> "" && NOT ISBLANK([Budget Jan-Nov 2026])) VAR _nb = COUNTROWS(FILTER(_portefeuilles, [Ecart Jan-Nov 2026] < 0)) VAR _total = COUNTROWS(_portefeuilles) RETURN SWITCH(TRUE(), _total = 0, "Écart au budget par portefeuille (janvier–novembre 2026)", _nb = 0, "Tous les portefeuilles atteignent leur budget (janvier–novembre 2026)", _nb & " portefeuille(s) sur " & _total & " sous leur budget (janvier–novembre 2026)")
+	measure 'Titre Commerciaux' = VAR _p = FILTER(VALUES(DimCommercial[Commercial]), DimCommercial[Commercial] <> "" && NOT ISBLANK([Budget Jan-Nov 2026])) VAR _def = FILTER(_p, [Ecart Jan-Nov 2026] < 0) VAR _nb = COUNTROWS(_def) VAR _pire = MINX(TOPN(1, _def, [Ecart Jan-Nov 2026], ASC), DimCommercial[Commercial]) VAR _e = MINX(_def, [Ecart Jan-Nov 2026]) VAR _perimetre = IF(HASONEVALUE(DimAgence[Agence]), VALUES(DimAgence[Agence]), "Gabon") RETURN SWITCH(TRUE(), COALESCE(COUNTROWS(_p), 0) = 0, "Portefeuilles commerciaux (janvier–novembre 2026)", COALESCE(_nb, 0) = 0, _perimetre & " : tous les portefeuilles atteignent leur budget (janvier–novembre 2026)", _perimetre & " : portefeuille le plus déficitaire " & _pire & " (" & FORMAT(_e / 1000000, "+#,##0;-#,##0") & " M FCFA) · " & _nb & " sur " & COUNTROWS(_p) & " sous le budget")
 		displayFolder: Page 1 - Titres et couleurs
 		lineageTag: 2592143d-419a-427c-8934-77c46e9e2c7c
 
@@ -154,6 +150,30 @@ table Mesures
 	measure 'Couleur Evolution' = VAR _e = [Evolution CA vs 2025] RETURN IF(ISBLANK(_e), "#6B7280", IF(_e < 0, "#C62828", "#2E7D32"))
 		displayFolder: Page 1 - Titres et couleurs
 		lineageTag: 646d51fc-79b6-49c8-a23c-3adbf9046388
+
+	measure 'Titre Relance' = VAR _clients = COUNTROWS(FILTER(VALUES(DimClient[Client]), DimClient[Client] <> "" && [Valeur Devis EN COURS] > 0)) VAR _m = COALESCE([Valeur Devis EN COURS], 0) RETURN IF(COALESCE(_clients, 0) = 0, "Aucun devis en cours à relancer", _clients & " client(s) avec devis en cours · " & FORMAT(_m / 1000000000, "0.00") & " Md FCFA à relancer")
+		displayFolder: Page 2 - Titres et couleurs
+		lineageTag: 15499a0a-70f4-495d-b768-5535acca9ae8
+
+	measure 'Titre Carnet' = VAR _clients = COUNTROWS(FILTER(VALUES(DimClient[Client]), DimClient[Client] <> "" && [Livré Non Facturé] > 0)) VAR _m = COALESCE([Livré Non Facturé], 0) RETURN IF(COALESCE(_clients, 0) = 0, "Aucune livraison non facturée dans le carnet", _clients & " client(s) livrés non facturés · " & FORMAT(_m / 1000000000, "0.00") & " Md FCFA à facturer")
+		displayFolder: Page 2 - Titres et couleurs
+		lineageTag: 310ffcd3-a54d-4698-acea-b8a32c9ea175
+
+	measure 'Couleur Taux Visites' = VAR _t = [Taux Couverture] RETURN IF(ISBLANK(_t), "#6B7280", IF(_t < 1, "#C62828", "#2E7D32"))
+		displayFolder: Page 2 - Titres et couleurs
+		lineageTag: 7ccaf8d7-3676-4f8e-9a70-3d3ecd5cc24b
+
+	measure 'Couleur Taux TA1' = VAR _t = [Taux TA1] RETURN IF(ISBLANK(_t), "#6B7280", IF(_t < 1, "#C62828", "#2E7D32"))
+		displayFolder: Page 2 - Titres et couleurs
+		lineageTag: d9b3145b-8489-486f-b8a1-90a50c67bf46
+
+	measure 'Titre Synthese Commerciaux' = VAR _c = CALCULATE(COUNTROWS(FILTER(VALUES(DimCommercial[Commercial]), DimCommercial[Commercial] <> "" && NOT ISBLANK([Budget CA]))), DimMois[Année] = 2026, DimMois[Mois] = 11) VAR _sous = CALCULATE(COUNTROWS(FILTER(VALUES(DimCommercial[Commercial]), DimCommercial[Commercial] <> "" && [Ecart Budget] < 0)), DimMois[Année] = 2026, DimMois[Mois] = 11) VAR _v = CALCULATE(COUNTROWS(FILTER(VALUES(DimCommercial[Commercial]), DimCommercial[Commercial] <> "" && [Objectif Visites] > 0)), DimMois[Année] = 2026, DimMois[Mois] = 11) VAR _vs = CALCULATE(COUNTROWS(FILTER(VALUES(DimCommercial[Commercial]), DimCommercial[Commercial] <> "" && [Objectif Visites] > 0 && [Taux Couverture] < 1)), DimMois[Année] = 2026, DimMois[Mois] = 11) RETURN IF(COALESCE(_c, 0) = 0, "Synthèse des 14 commerciaux (novembre 2026)", "Novembre 2026 : " & COALESCE(_sous, 0) & " commerciaux sur " & _c & " sous leur budget · " & COALESCE(_vs, 0) & " sur " & COALESCE(_v, 0) & " suivis PSSR sous l'objectif de visites")
+		displayFolder: Page 2 - Titres et couleurs
+		lineageTag: 07c6d3af-2193-4bfa-9f92-b406916508dd
+
+	measure 'Couleur Ecart Budget' = VAR _e = [Ecart Budget] RETURN IF(ISBLANK(_e), "#6B7280", IF(_e < 0, "#C62828", "#2E7D32"))
+		displayFolder: Page 2 - Titres et couleurs
+		lineageTag: 9d10a9b1-4daa-4055-a829-23f8c442ea7e
 
 	column Ancre
 		dataType: int64

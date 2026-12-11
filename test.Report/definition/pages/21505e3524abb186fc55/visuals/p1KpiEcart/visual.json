@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "p1KpiEcart",
   "position": {
-    "x": 656,
+    "x": 1100,
     "y": 184,
-    "z": 7000,
+    "z": 8000,
     "height": 120,
-    "width": 296,
-    "tabOrder": 7000
+    "width": 252,
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "card",
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "26D"
+                  "Value": "24D"
                 }
               }
             },
@@ -228,7 +228,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Écart au budget · jan–nov 2026'"
+                  "Value": "'Écart au budget · jan–nov'"
                 }
               }
             }
