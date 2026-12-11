@@ -10,164 +10,8 @@
       "nodes": [
         {
           "location": {
-            "x": 0,
-            "y": 651.21032870743647
-          },
-          "nodeIndex": "Carnet_CC",
-          "nodeLineageTag": "c9ca0ef6-5dcb-4e5a-9914-7f1dafcc6662",
-          "size": {
-            "height": 224,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
-            "x": 284,
-            "y": 663.21032870743647
-          },
-          "nodeIndex": "Detail_visites_PSSR",
-          "nodeLineageTag": "e79470d6-05f3-4b2e-9bc4-25a7babef764",
-          "size": {
-            "height": 200,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
-            "x": 568,
-            "y": 615.21032870743647
-          },
-          "nodeIndex": "Devis_3_mois",
-          "nodeLineageTag": "857f2802-a936-4738-9b91-0d6a5dac01f3",
-          "size": {
-            "height": 296,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
-            "x": 852,
-            "y": 615.21032870743647
-          },
-          "nodeIndex": "KPI_PSSR",
-          "nodeLineageTag": "707823f1-5f2f-4307-b209-245a926a9fd3",
-          "size": {
-            "height": 296,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
-            "x": 1136,
-            "y": 639.21032870743647
-          },
-          "nodeIndex": "Objectifs",
-          "nodeLineageTag": "64d09de4-09ef-4d8d-8366-ee6be1bda59d",
-          "size": {
-            "height": 248,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
-            "x": 1420,
-            "y": 651.21032870743647
-          },
-          "nodeIndex": "Source_Carnet_CC",
-          "nodeLineageTag": "6c18bef0-cac3-467f-a4ce-88513dcd0153",
-          "size": {
-            "height": 224,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
-            "x": 1704,
-            "y": 663.21032870743647
-          },
-          "nodeIndex": "Source_Detail_visites_PSSR",
-          "nodeLineageTag": "098c53ac-f608-41bc-a1c9-33e16b06fea0",
-          "size": {
-            "height": 200,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
-            "x": 1988,
-            "y": 615.21032870743647
-          },
-          "nodeIndex": "Source_Devis_3_mois",
-          "nodeLineageTag": "5e0d997d-be6b-42a4-a978-9522d93c32da",
-          "size": {
-            "height": 296,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
-            "x": 2272,
-            "y": 615.21032870743647
-          },
-          "nodeIndex": "Source_KPI_PSSR",
-          "nodeLineageTag": "a12d2131-61e0-42e7-ae8c-fd7597f02624",
-          "size": {
-            "height": 296,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
-            "x": 2556,
-            "y": 639.21032870743647
-          },
-          "nodeIndex": "Source_Objectifs",
-          "nodeLineageTag": "eb31944c-2f2e-495a-ac66-bd4057440c3e",
-          "size": {
-            "height": 248,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
-            "x": 2840,
-            "y": 627.21032870743647
-          },
-          "nodeIndex": "Source_Ventes",
-          "nodeLineageTag": "086ccf54-521e-47d2-b1f9-0a11cc4a41c0",
-          "size": {
-            "height": 272,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
-            "x": 3124,
-            "y": 627.21032870743647
-          },
-          "nodeIndex": "Ventes",
-          "nodeLineageTag": "c9999315-adb3-4d48-a31f-6cc9a8cdd8f6",
-          "size": {
-            "height": 272,
-            "width": 234
-          },
-          "zIndex": 0
-        },
-        {
-          "location": {
-            "x": 4817.2621954650767,
-            "y": 613.21032870743647
+            "x": 4817.262195465077,
+            "y": 613.2103287074365
           },
           "nodeIndex": "Mesures",
           "size": {
@@ -190,7 +34,7 @@
         },
         {
           "location": {
-            "x": 3782.4784388463381,
+            "x": 3782.478438846338,
             "y": 1046.6809504577786
           },
           "nodeIndex": "DimClient",
@@ -202,8 +46,8 @@
         },
         {
           "location": {
-            "x": 3996.6750517872019,
-            "y": 300.98185078781989
+            "x": 3996.675051787202,
+            "y": 300.9818507878199
           },
           "nodeIndex": "DimCommercial",
           "size": {
@@ -214,8 +58,8 @@
         },
         {
           "location": {
-            "x": 4296.2401012907767,
-            "y": 518.04256121885885
+            "x": 4296.240101290777,
+            "y": 518.0425612188589
           },
           "nodeIndex": "DimMois",
           "size": {
@@ -239,7 +83,7 @@
         {
           "location": {
             "x": 3782.377130142268,
-            "y": 1252.4206574148729
+            "y": 1252.420657414873
           },
           "nodeIndex": "FactCarnet",
           "size": {
@@ -251,7 +95,7 @@
         {
           "location": {
             "x": 3722.3232737488943,
-            "y": 457.65968937598348
+            "y": 457.6596893759835
           },
           "nodeIndex": "FactDevis",
           "size": {
@@ -262,8 +106,8 @@
         },
         {
           "location": {
-            "x": 4386.4904527369126,
-            "y": 744.88100272223414
+            "x": 4386.490452736913,
+            "y": 744.8810027222341
           },
           "nodeIndex": "FactObjectifs",
           "size": {
@@ -287,7 +131,7 @@
         {
           "location": {
             "x": 4009.2310729445144,
-            "y": 698.02911457876894
+            "y": 698.0291145787689
           },
           "nodeIndex": "FactVentes",
           "size": {
@@ -298,8 +142,8 @@
         },
         {
           "location": {
-            "x": 4583.2621954650767,
-            "y": 277.41920401514722
+            "x": 4583.262195465077,
+            "y": 277.4192040151472
           },
           "nodeIndex": "FactVisites",
           "size": {
