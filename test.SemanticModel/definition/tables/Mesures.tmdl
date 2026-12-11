@@ -11,6 +11,10 @@ table Mesures
 		formatString: #,##0
 	measure 'Marge' = SUM(FactVentes[Marge (FCFA)])
 		formatString: #,##0
+	measure 'CA 2026' = CALCULATE([CA HT], DimMois[Année] = 2026)
+		formatString: #,##0
+	measure 'Marge 2026' = CALCULATE([Marge], DimMois[Année] = 2026)
+		formatString: #,##0
 	measure 'Budget CA' = SUM(FactObjectifs[Objectif de CA HT (FCFA)])
 		formatString: #,##0
 	measure 'Ecart Budget' = [CA HT] - [Budget CA]
